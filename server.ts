@@ -34,6 +34,12 @@ import {Ed25519ReceiptSigner} from './lib/receiptSigner';
 import {DemoFairUsageGuard} from './lib/rateLimiter';
 import {MultiAgentAuthorityStore} from './lib/multiAgentAuthority';
 import {
+  evaluateConstructiveEpistemicState,
+  evaluateGateEpistemicBoundary,
+  restoreEpistemicState,
+  serializeEpistemicState,
+} from './lib/epistemicMathGate';
+import {
   BusinessPlanTierId,
   createStripeCheckoutSession,
   VEKLOM_BUSINESS_PLAN,
@@ -2410,11 +2416,16 @@ async function startServer() {
     if (result.receipt) {
       void forwardUnifiedReceiptToConsole(result.receipt);
     }
+    const epistemic = evaluateGateEpistemicBoundary({
+      gateDecision: 'ALLOW',
+      headroomMarginsBps: [100n],
+    });
     res.json({
       session: result.session,
       receipt: result.receipt,
       commandFactory: unifiedSessionStore.getCommandFactoryProjection(sessionId),
       copilotReport: report,
+      epistemicDecision: serializeEpistemicState(epistemic),
     });
   });
 
@@ -2482,6 +2493,64 @@ async function startServer() {
       receipt: result.receipt,
       copilotReport: result.report,
       commandFactory: unifiedSessionStore.getCommandFactoryProjection(sessionId),
+    });
+  });
+
+  // --- VEKLOM-MATH-03-LIVE-001: Live 3-State Epistemic Authorization Gate ---
+  app.post('/api/unified/sessions/:id/epistemic-check', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const sessionId = String(req.params.id || '').trim();
+    if (!isValidUnifiedSessionId(sessionId)) {
+      res.status(400).json({error: 'Invalid sessionId format.'});
+      return;
+    }
+    if (req.body?.restoreRecord && typeof req.body.restoreRecord === 'object') {
+      try {
+        const restored = restoreEpistemicState(req.body.restoreRecord);
+        res.status(restored.httpStatus).json({
+          sessionId,
+          gate: 'MATH-03.v1',
+          mode: 'restore-check',
+          epistemicDecision: serializeEpistemicState(restored),
+        });
+      } catch (err) {
+        res.status(403).json({
+          sessionId,
+          gate: 'MATH-03.v1',
+          mode: 'restore-check',
+          error: err instanceof Error ? err.message : 'Invalid epistemic record',
+          verdict: 'DENIED',
+          executionPermitted: false,
+        });
+      }
+      return;
+    }
+    const rawMargins = Array.isArray(req.body?.headroomMarginsBps)
+      ? req.body.headroomMarginsBps
+      : [];
+    let headroomMarginsBps: bigint[] = [];
+    try {
+      headroomMarginsBps = rawMargins.map((v: unknown) => BigInt(String(v)));
+    } catch {
+      res.status(403).json({
+        sessionId,
+        gate: 'MATH-03.v1',
+        error: 'Invalid headroomMarginsBps value (fail-closed).',
+        verdict: 'DENIED',
+        executionPermitted: false,
+      });
+      return;
+    }
+    const decision = evaluateConstructiveEpistemicState({
+      allowWitness: req.body?.allowWitness === true,
+      denyWitness: req.body?.denyWitness === true,
+      headroomMarginsBps,
+    });
+    res.status(decision.httpStatus).json({
+      sessionId,
+      gate: 'MATH-03.v1',
+      mode: 'live-check',
+      epistemicDecision: serializeEpistemicState(decision),
     });
   });
 
