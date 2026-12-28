@@ -1,0 +1,58 @@
+name: VGS-004 Manifest Validation
+
+on:
+  push:
+    paths:
+      - "veklom.yaml"
+      - "schemas/vgs-004.schema.json"
+      - ".github/workflows/vgs-004-validate.yml"
+  pull_request:
+    paths:
+      - "veklom.yaml"
+      - "schemas/vgs-004.schema.json"
+      - ".github/workflows/vgs-004-validate.yml"
+
+jobs:
+  validate-vgs-004:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator deps
+        run: python -m pip install --quiet pyyaml jsonschema
+
+      - name: Validate veklom.yaml against schemas/vgs-004.schema.json
+        run: |
+          python - <<'EOF'
+          import json, sys, yaml
+          from jsonschema import Draft202012Validator
+
+          with open("schemas/vgs-004.schema.json", "r", encoding="utf-8") as f:
+              schema = json.load(f)
+          with open("veklom.yaml", "r", encoding="utf-8") as f:
+              manifest = yaml.safe_load(f)
+
+          validator = Draft202012Validator(schema)
+          errors = sorted(validator.iter_errors(manifest), key=lambda e: list(e.path))
+          if errors:
+              for err in errors:
+                  print(f"ERROR at {list(err.path)}: {err.message}")
+              sys.exit(1)
+
+          # Cross-check: every evidence_id referenced by a capability must exist in verification.evidence
+          evd_ids = {e["id"] for e in manifest.get("verification", {}).get("evidence", [])}
+          for cap in manifest.get("capabilities", {}).get("entries", []):
+              for ref in cap.get("evidence_ids", []):
+                  if ref not in evd_ids:
+                      print(f"ERROR: capability {cap['id']} references unknown evidence_id {ref}")
+                      sys.exit(1)
+              if cap["status"] == "VERIFIED" and not cap.get("evidence_ids"):
+                  print(f"ERROR: VERIFIED capability {cap['id']} has no evidence_ids")
+                  sys.exit(1)
+
+          print("VGS-004 validation passed.")
+          EOF

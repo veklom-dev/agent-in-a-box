@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veklom.com/schemas/vgs-004.schema.json",
+  "title": "VEKLOM VGS-004 Corporate Repository Manifest",
+  "description": "JSON Schema for veklom.yaml public discovery manifests. Descriptive only; grants no execution authority.",
+  "type": "object",
+  "required": [
+    "schema",
+    "organization",
+    "product",
+    "repository",
+    "capabilities",
+    "limitations",
+    "verification",
+    "security",
+    "licensing",
+    "legal"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "object",
+      "required": ["id", "version", "visibility"],
+      "properties": {
+        "id": { "const": "VGS-004" },
+        "version": { "type": "string", "minLength": 1 },
+        "visibility": { "enum": ["public", "private"] },
+        "validation_status": { "enum": ["PENDING", "PASSED", "FAILED"] },
+        "last_reviewed": { "type": ["string", "null"] }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": ["legal_name", "brand_name", "jurisdiction", "website"],
+      "properties": {
+        "legal_name": { "const": "Veklom Inc." },
+        "brand_name": { "const": "VEKLOM" },
+        "jurisdiction": { "const": "CA" },
+        "website": { "type": "string", "format": "uri" },
+        "government_affiliation": {
+          "type": "object",
+          "properties": {
+            "claimed": { "const": false },
+            "endorsement_claimed": { "const": false }
+          }
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "slug", "version", "development_status", "commercial_status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^VKLM-[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "version": { "type": "string", "minLength": 1 },
+        "development_status": {
+          "enum": ["PLANNED", "EXPERIMENTAL", "IMPLEMENTED", "VERIFIED", "DEPRECATED", "RESTRICTED"]
+        },
+        "commercial_status": {
+          "enum": ["RESEARCH", "PREVIEW", "PILOT", "AVAILABLE", "RETIRED"]
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "required": ["id", "name", "classification", "visibility"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^VKLM-REPO-[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "classification": { "enum": ["DISCOVERY", "SOURCE", "DISTRIBUTION"] },
+        "visibility": { "enum": ["PUBLIC", "PRIVATE"] }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "status", "evidence_ids", "falsification_condition"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^VKLM-CAP-[0-9]{3}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "status": {
+                "enum": ["PLANNED", "EXPERIMENTAL", "IMPLEMENTED", "VERIFIED", "DEPRECATED", "RESTRICTED"]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^VKLM-EVD-[0-9]{3}$" }
+              },
+              "falsification_condition": { "type": "string", "minLength": 10 }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "status": { "const": "VERIFIED" } } },
+                "then": { "properties": { "evidence_ids": { "minItems": 1 } } }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "status"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^VKLM-LIM-[0-9]{3}$" },
+              "description": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["OPEN", "MITIGATED", "CLOSED"] }
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["overall_status", "evidence"],
+      "properties": {
+        "overall_status": { "enum": ["PENDING", "IN_PROGRESS", "VERIFIED"] },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "claim_id", "status", "evidence_type"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^VKLM-EVD-[0-9]{3}$" },
+              "claim_id": { "type": "string", "pattern": "^VKLM-CAP-[0-9]{3}$" },
+              "status": { "enum": ["PENDING", "PASS", "FAIL", "VERIFIED"] },
+              "evidence_type": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "required": ["vulnerability_reporting"],
+      "properties": {
+        "vulnerability_reporting": {
+          "type": "object",
+          "required": ["method"],
+          "properties": {
+            "method": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "required": ["license_status", "rights_granted_by_manifest"],
+      "properties": {
+        "license_status": { "enum": ["PENDING_REVIEW", "APPROVED", "MIXED"] },
+        "rights_granted_by_manifest": { "const": false }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "required": ["incorporation_disclaimer", "government_endorsement_claimed", "regulatory_certification_claimed"],
+      "properties": {
+        "incorporation_disclaimer": { "type": "string", "minLength": 20 },
+        "government_endorsement_claimed": { "const": false },
+        "regulatory_certification_claimed": { "const": false }
+      }
+    }
+  }
+}
