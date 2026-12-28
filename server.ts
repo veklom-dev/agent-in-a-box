@@ -240,7 +240,7 @@ function resolveModel(model?: string): string {
 function getAI(): GoogleGenAI {
   return new GoogleGenAI({
     apiKey: getApiKey(),
-    httpOptions: {headers: {'User-Agent': 'aistudio-build'}},
+    httpOptions: {headers: {'User-Agent': 'veklom-agent-in-a-box'}},
   });
 }
 
@@ -389,7 +389,7 @@ async function startServer() {
     }),
   );
   app.use((req, res, next) => {
-    // Allow embedding inside AI Studio preview iframe and Firebase Google Sign-In popup
+    // Allow embedding inside preview iframe and Firebase Google Sign-In popup
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html'))) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
