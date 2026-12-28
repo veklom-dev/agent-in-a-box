@@ -177,9 +177,9 @@ export const DEFAULT_PROVIDERS: ProviderDescriptor[] = [
     configured: false,
     locality: 'local-or-vpc',
     models: {
-      builder: 'qwen2.5-coder:14b',
+      builder: 'qwen3.5:4b',
       breaker: 'llama3.2:latest',
-      triage: 'qwen2.5-coder:7b',
+      triage: 'qwen3.5:4b',
     },
     envHint: 'OLLAMA_BASE_URL',
   },
