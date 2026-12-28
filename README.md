@@ -1,8 +1,25 @@
+<div align="center">
+
+<img src="./assets/veklom-logo.svg" alt="VEKLOM" width="280">
+
 # VEKLOM Agent In A Box
 
 ### Governed interactive p5.js studio, WebGPU/WebGL2 graphics runtime, and deterministic fail-closed authorization seam.
 
-A **VEKLOM** Technology Product · [Website](https://veklom.com/) | [Live Studio](https://box.veklom.com/) | [Releases](https://github.com/veklom-dev/agent-in-a-box/releases) | [Manifest (`veklom.yaml`)](./veklom.yaml)
+**A VEKLOM Technology Product**
+
+[Website](https://veklom.com/) |
+[Live Studio](https://box.veklom.com/) |
+[Releases](https://github.com/veklom-dev/agent-in-a-box/releases) |
+[Manifest (`veklom.yaml`)](./veklom.yaml) |
+[Schema (`vgs-004`)](./schemas/vgs-004.schema.json)
+
+![Status](https://img.shields.io/badge/Status-Experimental-blue)
+![MATH-03](https://img.shields.io/badge/MATH--03-Live%20Verified-brightgreen)
+![Jurisdiction](https://img.shields.io/badge/Jurisdiction-Canada-red)
+![VGS-004](https://img.shields.io/badge/VGS--004-Draft-blue)
+
+</div>
 
 ---
 
