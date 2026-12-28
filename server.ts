@@ -40,6 +40,7 @@ import {
   verifyStripeWebhookSignature,
   X402Gateway,
 } from './lib/x402StripeBridge';
+import {runRedTeamCorpus} from './lib/redteamCorpus';
 import {
   buildMcpToolResult,
   MCP_DISCOVERY_CACHE,
@@ -2746,6 +2747,41 @@ async function startServer() {
       });
     }
     res.json({received: true, eventType: event.type || 'unknown'});
+  });
+
+  // --- Honest External Attribution & Live Adversarial Red-Team Report ---
+  app.get('/api/provenance/attribution', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      schema: 'veklom.attribution.v1',
+      product: 'VEKLOM Agent In A Box',
+      deploymentUrl: 'https://box.veklom.com',
+      veklomEnforcedSeam:
+        'Unified visual + authority runtime seam: Mount -> Authority (200/403/409/423/402) -> Execute -> Evidence (Ed25519-signed RFC 8785 receipts).',
+      externalStandardsAndResearch: [
+        {name: 'p5.js v1.9.3', relation: 'integrated-runtime', license: 'LGPL-2.1 (unmodified, dynamically loaded)'},
+        {name: 'RFC 8785 (JCS)', relation: 'integrated-standard', license: 'IETF Standard'},
+        {name: 'Ed25519 (Node crypto)', relation: 'integrated-standard', license: 'RFC 8032'},
+        {name: 'x402 v2', relation: 'integrated-protocol', license: 'Linux Foundation / Coinbase (May 2025)'},
+        {name: 'MCP 2026-07-28', relation: 'integrated-protocol', license: 'Model Context Protocol'},
+        {name: 'OpenTelemetry GenAI', relation: 'integrated-conventions', license: 'CNCF / OTel'},
+        {name: 'Vaara Receipt Chains', relation: 'referenced-inspiration', license: 'AGPL-3.0 (github.com/vaaraio/vaara)'},
+        {name: 'TOPLOC (arXiv:2501.16007)', relation: 'referenced-research', license: 'Prime Intellect'},
+        {name: 'Verde / RepOps (arXiv:2502.19405)', relation: 'referenced-research', license: 'External paper'},
+        {name: 'CaMeL (arXiv:2503.18813)', relation: 'referenced-research', license: 'Google DeepMind / ETH Zurich'},
+        {name: 'MIT STPA', relation: 'referenced-methodology', license: 'Nancy Leveson'},
+      ],
+      knownLimits: [
+        'Static Guard Spine filtering is one defense-in-depth layer inside an opaque-origin iframe + immutable <meta> CSP; it does not replace OS/microVM/Landlock isolation for arbitrary native code.',
+        'Per-process ephemeral Ed25519 signing keys prove integrity & self-consistency; production non-repudiation requires KMS/HSM custody + external transparency-log pinning.',
+        'Dashboard theorem/state counters are illustrative/internal references unless linked to an independent machine-checkable proof artifact.',
+      ],
+    });
+  });
+
+  app.get('/api/security/redteam-report', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(runRedTeamCorpus());
   });
 
   // --- Public Landing Page & Machine-to-Machine Discovery (.well-known) ---
