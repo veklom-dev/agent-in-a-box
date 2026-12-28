@@ -1,0 +1,45 @@
+{
+  "schema": "veklom.discovery.contract.v1",
+  "name": "VEKLOM Agent In A Box & Protective Dome",
+  "updatedAt": "2026-12-27T15:05:00-05:00",
+  "publicAppUrl": "https://main.veklom-agent-in-a-box.pages.dev",
+  "mcp": {
+    "protocolVersion": "2026-07-28",
+    "compatibleVersions": ["2026-07-28", "2025-06-18", "2025-03-26"],
+    "stateless": true,
+    "toolCount": 16
+  },
+  "blockchain": {
+    "network": "base-sepolia",
+    "chainId": 84532,
+    "rpc": "https://sepolia.base.org",
+    "deployer": "0xa0E8f32470b41a464710D131298415fb2af22fB3",
+    "contracts": {
+      "VeklomSafetyRegistry": "0xAe5739b51d325f2df74de88E22099769102e1FbE",
+      "VeklomEthicalSlashingDispatcher": "0x5529DDEb6603EDa7C6e10261Be0dd40C42B6718C",
+      "VeklomAuthorityGate": "0xAbA7BC2d6a2157e64F642BBF4DA6e98e0e0800a6",
+      "OperatorStakingFactory": "0xd7B5F1bEC0D8E1603849fB4F273525b76eA07215"
+    }
+  },
+  "plans": {
+    "note": "Stripe sandbox (test mode) IDs — switch to live mode before public billing",
+    "creator_pro": {
+      "productId": "prod_Vt9vv68Os05j8u",
+      "priceId": "price_1UrNbgHsNxA3m5RYERolo3GD",
+      "interval": "month",
+      "unitAmountUsd": 29
+    },
+    "pilot": {
+      "productId": "prod_VPwglZqjl8E2qG",
+      "priceId": "price_1UP6nYHsNxA3m5RYBlzMxbCN"
+    },
+    "team": {
+      "productId": "prod_VPwgMbRfImFhg1",
+      "priceId": "price_1UP6nZHsNxA3m5RYuftTIhps"
+    },
+    "business": {
+      "productId": "prod_VPwgC0F38qocZD",
+      "priceId": "price_1UP6nbHsNxA3m5RYdLbMmus9"
+    }
+  }
+}

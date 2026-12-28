@@ -1,0 +1,374 @@
+Integrating the Veklom Modular Command Factory into the Minimalist Spatial Client: Unified Architecture, Runtime Verification, and Governance Blueprint
+Incorporating the full Veklom Modular Command Factory (v5) stack—spanning a hardware-aligned Seqlock shared-memory runtime, WebGPU compute shaders, hybrid multi-breed AI routing, post-quantum cryptographic agility, SCITT/Vaara/Sello audit receipts, Two-Way Confidential VM (2cVM) isolation, and a dual-lease workforce model—into the two-screen client shown in the uploaded interface screenshots requires strict progressive disclosure rather than surface expansion. The native screen must stay visually invariant: a calm, three-region layout composed of a narrow left Chat / Code / Presets... rail, an uncluttered dark spatial stage rendering live geometry, and a single-row bottom transport bar (Reload, Play, Pause, Reset on the left; Export HTML, PNG, Record, Pocket Knife on the right). Every enterprise primitive of Veklom v5—multi-capsule spatial wiring, A/B remixing, Proof-Carrying Cartridges, epoch-fenced emergency stops, and cryptographic provenance—maps cleanly beneath that calm surface into two on-demand surfaces: pointer-scoped right-click / trackpad context menus (@radix-ui) and the collapsible five-tab Pocket Knife drawer (Cartridges, Proof Slab, Routing, Backends, Glass-Box).
+
+This progressive-disclosure architecture directly addresses a documented behavioral failure mode in enterprise AI deployments. An October 2026 behavioral telemetry study from the ActivTrak Productivity Lab (a workplace analytics vendor analyzing 9,140 knowledge workers across 467 enterprises) found that standalone browser-based AI tools impose a "swivel-chair tax" of 1.7 to 4.2 application switches per hour—compared with 0.6 switches per hour for embedded AI workflows—while heavy AI users logged workdays up to 90 minutes longer than non-users with 22% shorter uninterrupted focus sessions. Embedding Veklom's spatial orchestration, local AI triage, and deterministic machine-to-machine (M2M) controls behind the native stage and Pocket Knife drawer keeps operators inside one coherent coordinate space without reintroducing the high-fatigue tabbed chrome of legacy monitoring dashboards.   
+
+Cross-checking the Veklom v5 blueprint against 2025–2026 primary standards, hardware benchmarks, and regulatory filings confirms the core design while exposing six concrete engineering and operational caveats that must be accounted for before production rollout:
+
+WebNN is not cross-browser baseline as of December 2026: WebGPU is shipping across Chrome, Edge, Firefox, and Safari, and WebTransport became cross-browser Baseline in March 2026, but WebNN remains flag-gated in Chrome/Edge and unsupported in Firefox and Safari. Client-side AI must treat WebGPU (ONNX Runtime Web / Transformers.js) as the primary production runtime, WASM SIMD as universal fallback, and WebNN strictly as progressive enhancement.   
+
+Touch long-press collision: Veklom's 0.3-second (300 ms) long-press card grab conflicts with @radix-ui touch context-menu activation unless disambiguated by pointer type, target region, and hold duration.   
+
+2cVM workload asymmetry and physical DDR5 attacks: While AMD SEV-SNP adds under 3% general overhead (0.77% on pure arithmetic benchmarks), WebAssembly Component Model execution imposes roughly 2× overhead on write-heavy and random-access memory workloads; concurrently, 2025–2026 physical bus-interposer attacks (Battering RAM, TEE.fail, DDRop) compromise standalone CPU TEEs under physical datacenter access, necessitating external SCITT anchoring and witness cosigning.   
+
+Firecracker snapshot CSPRNG reuse trap: Restoring warm-pool microVM snapshots for sub-100 ms PQC key rotation risks catastrophic nonce duplication in hedged ML-DSA and AES-GCM unless guest kernels enforce VMGenID and virtio-rng reseeding (Linux 5.18+ x86 / 6.10+ ARM64).   
+
+Receipt standardization maturity and verifier pinning: IETF SCITT (RFC 9943) and COSE Receipts (RFC 9942) reached Standards Track publication in June 2026, whereas Vaara (draft-sirkkavaara-vaara-receipt-15) and VeritasChain VCP (draft-kamimura-scitt-vcp-07) remain individual Internet-Drafts; additionally, RFC 9942 inclusion receipts do not self-declare leaf-hashing entry rules or trusted service keys, which verifiers must pin out-of-band.   
+
+IP HoldCo DEMPE substance and Ontario Job Grant vendor rules: Tax authorities aggressively reattribute profit from nominal IP holding companies lacking operational DEMPE staff, and Ontario's redesigned May 2026 Ontario Job Grant mandates training delivery through an eligible third-party Ontario training provider operating for at least two years rather than internal software self-billing.   
+
+1. Progressive-Disclosure Client Architecture: Preserving Native Simplicity
+The primary design constraint is maintaining the exact visual restraint observed in the native screenshot—where an operator sees only the left conversational/code sidebar, the dark full-bleed harmonic canvas, and the minimalist bottom playback/export strip—while housing Veklom's entire Dual-Layer Command Factory beneath the surface. Instead of adding permanent navigation bars, top telemetry ribbons, or persistent alert docks, the interface operates as Veklom's Zero-Tab Spatial Stage, decoupling calm human spatial clarity from deterministic M2M binary execution and surfacing enterprise controls strictly on demand.   
+
+
+1.1 Mapping Invariant Native Chrome to Three-Zone Authority
+Every visible region in the native screenshot serves as a fixed architectural contract bound to Veklom's Three-Zone Authority Model—Zone 1 (Admin-Pinned / Hard-Locked safety controls, spend limits, confidence distributions, and audit logs), Zone 2 (Bounded Customization inside standardized Watch Mode baselines), and Zone 3 (Open Studio Mode full layout remixing and JSON export):   
+
+Native UI Region (Observed in Screenshots)	Client-Facing Simplicity Contract (Always Visible)	Underlying Veklom v5 Capabilities Bound to This Region	Three-Zone Authority Enforcement
+Left Header (Chat | Code | Presets...)	Two minimal mode tabs and one compact preset selector	
+Presets... powers 28-Second Three-Click Onboarding (1. Select Role Preset; 2. Select Visual Look—Drafting Green, Midnight Slate, Clean Obsidian, Blueprint Steel; 3. Flip to Live Watch Mode) and loads enterprise vertical packs (SRE Over-Night Watch, Payment Rails Control, AI Worker Fleet Command). Chat routes to the Multi-Breed AI Orchestrator; Code exposes p5.js Instance Mode / p5.strands source.
+
+Zone 1 locks Role Preset permissions; Zone 2 restricts Presets... to approved baselines; Zone 3 unlocks full Code editing.
+
+Center Dark Spatial Canvas	Full-bleed dark viewport showing only active visual geometry (e.g., harmonic wave field)	
+Hosts isolated p5.js Instance Mode capsules (new p5(fn, el)) or WebGPU/deck.gl/Rive canvases reading zero-copy binary slots from SharedArrayBuffer. Pure-CSS drafting grids (radial glows, 20 px micro-dot matrix, 60 px hairline grid) toggle on demand with zero external image overhead.
+
+Zone 1 Admin-Pinned safety sentinels (confidence metadata, epoch E-Stop status) cannot be hidden or deleted in Watch Mode.
+
+Bottom Transport Strip	Left: Reload, Play, Pause, Reset. Right: Export HTML, PNG, Record, Pocket Knife	
+Pause suspends visual draw loops via noLoop() while the decoupled M2M ingestion worker continues executing unimpeded. Record triggers verifiable session capture and deterministic replay seed export. Export HTML serializes static JSON workspace blueprints in Studio Mode. Pocket Knife toggles the slide-over power drawer.
+
+Zone 1 restricts blueprint export of sensitive schemas in Watch Mode; Zone 3 permits full static JSON export.
+
+Right-Click / Trackpad Menu (@radix-ui)	Invisible until right-click or two-finger trackpad tap	
+Mirrors the floating + dock without permanent toolbar buttons. Splits cleanly into a Global Canvas Menu (Drafting Grid preset, Pencil Ink selector, Mount Capsule, Watch/Studio Toggle, Admin E-Stop) and a Per-Capsule Menu (Clone + Slot A/B Flip, Wire Orthogonal Bus, Minimize noLoop(), Inspect in Pocket Knife).
+
+Zone 1 items (HTTP 423 E-Stop, immutable audit view) remain pinned at the bottom of the menu.
+
+Collapsible Drawer (Pocket Knife + FPS · ms)	Collapsed by default; opens cleanly on the right without occluding the left chat rail	Exposes five dedicated operational tabs (Cartridges, Proof Slab, Routing, Backends, Glass-Box) alongside the live frame-time indicator (49 FPS · 17.8 ms in Screenshot 2).	
+Zone 2 grants read-only visibility into Proof Slab and Glass-Box; Zone 3 unlocks Routing, Backends, and cartridge remixing.
+
+  
+1.2 Shared Context Menu Architecture and Tactile Gesture Disambiguation
+Mounting nested @radix-ui context menus independently on dozens of spatial capsules inflates DOM node counts and event listeners. Instead, the spatial stage should mount a single shared portal-rendered <ContextMenu> with a hidden trigger (display: none), capturing contextmenu events across the canvas and capsule wrappers, updating contextual menu state from the target capsule ID and pointer coordinates, and programmatically dispatching the menu at (clientX, clientY).   
+
+Integrating Veklom's three tactile primitives—the Ink-Aware 3D Pencil Cursor (36×36 inline SVG pinned at hotspot (3, 32) shifting dynamically across Ocean Blue, Warm Gold, Mint Green, Bright Pink, and Chalk White while passing through to text inputs and buttons), 0.3-second Long-Press Grab, and Magnetic Orthogonal Bus Wiring (snapping animated orthogonal connectors when dragging within 24 px of a target card or moving two cards within 195 px)—into a right-click-driven UI introduces a concrete touch-device gesture collision. Radix UI's <ContextMenu> activates on touch devices via a long-press (setting WebkitTouchCallout: 'none' to suppress native iOS popups), which directly collides with a 300 ms card-grab threshold unless pointer intent is separated by device class and hit-target region:   
+
+Interaction Goal	Desktop Mouse & Laptop Trackpad Trigger	Touch / Tablet Disambiguated Trigger	Runtime & Visual Behavior
+Open Global or Capsule Context Menu	Right-click or two-finger trackpad tap (fires native contextmenu event)	
+650 ms stationary hold on empty stage, or tap subtle ··· corner affordance on active capsule
+
+Opens shared @radix-ui portal menu at pointer coordinates; never triggers simultaneous card drag.
+
+Grab & Reposition Capsule / Dock	
+300 ms primary-button hold on card, floating window, or dock
+
+300 ms stationary hold strictly on capsule header/border with <6 px drift	
+Enters Grab-and-Move mode with 50–120 ms tactile compression feedback; cards within 195 px snap orthogonal bus wires.
+
+Freehand Dashed Annotation	Primary-button drag (when Ink Mode toggled via context menu or hotkey)	Single-finger drag (>6 px within 250 ms) in Ink Mode	
+Draws SVG overlay paths (stroke-dasharray="6 5") using active pencil tip ink color; dormant by default on native screen.
+
+Magnetic Bus Wiring & A/B Remix	
+Drag from within 24 px of capsule edge to neighbor; right-click → Clone A/B
+
+Drag from 24 px edge handle; tap ··· → Clone A/B	
+Binds Slot A (dense telemetry) and Slot B (simplified spatial cue) to the same binary SharedArrayBuffer slot with zero extra network calls.
+
+  
+1.3 Mapping All Veklom v5 Subsystems into the Five Pocket Knife Tabs
+Screenshot 2 establishes the exact five-tab taxonomy inside Pocket Knife. Assigning every Veklom v5 operational, cryptographic, and workforce subsystem cleanly across those five tabs preserves zero permanent clutter on the main canvas:
+
+Pocket Knife Tab	Surfaced Client Controls & Telemetry	Bound Veklom v5 Subsystems
+Cartridges (Shown in Screenshot 2)	Live Sketch Parameters sliders (Wave Count, Hue Speed, Wave Speed, Amplitude, Base Hue) + Proof-Carrying Cartridges (Live Host & Runtime Telemetry, Spatial-Grid Compute Field, Enterprise Data Connector, Spatial Mini-OS Desktop) with truncated SHA-256 digests and Mount triggers.	
+Binds sliders directly to GPU shader uniforms or Rive ViewModel inputs without React DOM re-layouts; verifies cartridge SHA-256 digests and SCITT statements before mounting.
+
+Proof Slab	Live receipt stream, inclusion/consistency check indicators, Vaara sequence-gap badge (seq / runningCount), local owner-decrypted Sello agent sighting log, and offline verifier bundle export.	
+IETF SCITT / COSE Receipts (RFC 9942 / RFC 9943, CCF profile, VCP ERASURE), Vaara decision-execution backLink pairs, and Sello HPKE-encrypted receiver-attested receipts.
+
+Routing	Local hardware probe (WebGPU adapter, optional WebNN flag status, WASM fallback), model cache progress/eviction (~850 MB Qwen3.5 / ~3.4 GB Gemma 4), decode velocity (tok/s), and escalation confidence thresholds.	
+Hybrid Multi-Breed AI Ensemble (local Fast Triage Web Worker, Builder escalation, Adversarial Breaker verifier), ONNX Runtime Web InferenceSession hot-swaps, and TrustGate human escalation.
+
+Backends	WebTransport HTTP/3 datagram telemetry, crossOriginIsolated status pill, Seqlock ring utilization, warehouse adapter health (/api/workspace/records, BigQuery, Snowflake, Redshift), Apps Script quota gauge, and CQC/MCP probe status.	
+Zero-copy Seqlock SAB transport, Apache Arrow Flight / GeoArrow pipelines, Google Apps Script asynchronous intake connector, and isolated Counterfactual Quantum MCP probes.
+
+Glass-Box	Admin-Pinned Epoch-Fenced E-Stop (displaying monotonic E_sys and HTTP 423 fail-closed status), Two-Seed Replay toggle, TypeGPU memory-bound invariant checks, active PQC vtable badge, 2cVM attestation status, and Dual-Lease Shift Timer.	
+HTTP 423 Epoch Gate, RFC 8785 JCS + AES-256-GCM sealing, RCU + EBR PQC rotation (ML-DSA-65 / SLH-DSA / edge ML-KEM-512 + Ascon), 2cVM Commitment Manifests, and 4–6 hr Watch / 120-min Studio Lease enforcement.
+
+  
+2. Zero-Copy Telemetry, WebGPU Compute, and Rendering Runtime
+Connecting a calm visual front end like the harmonic wave stage to high-frequency enterprise feeds fails immediately under standard web patterns. Pushing raw JSON over WebSockets into React state balloons a 100 MB telemetry payload past 500 MB of live V8 heap objects, provoking Stop-The-World garbage collection pauses, saturating the main thread at 85%–100% CPU, and degrading P99 latency to 120–450 ms. Even the live badge in Screenshot 2 (49 FPS · 17.8 ms) illustrates how quickly CPU-bound immediate-mode drawing can slip past the 16.67 ms (60 FPS) threshold—underscoring why Veklom pairs off-main-thread Seqlock shared memory with WebGPU compute instancing.   
+
+
+2.1 Hardware-Aligned Seqlock Double-Buffering and Cross-Architecture Atomics
+To guarantee tear-free frame delivery without mutual-exclusion stalls, Veklom implements a Linux-kernel-style two-thread Sequence Lock (Seqlock) spanning two dedicated OS-level Web Workers: ingestWorker.mjs (sole producer) and renderConsumerWorker.mjs (sole consumer). Both threads share a pre-allocated, 64-byte cache-line-aligned SharedArrayBuffer (SAB) whose layout strictly separates control metadata from payload regions. At Offset 0x00, a 4-byte Int32 atomic sequence counter S sits padded by 60 zero bytes (or 56 bytes around an 8-byte atomic header) so it occupies a dedicated 64-byte cache line—preventing MESI/MOESI false-sharing invalidations across CPU cores (with 128-byte padding recommended on Intel x86-64 servers whose adjacent-line prefetchers pair consecutive lines). At Offset 0x40 and Slot 1, two contiguous whole-frame payload buffers store spatial geometry and 64-bit BigInt64Array timestamps (preventing IEEE 754 float truncation above 2⁵³ − 1), complemented by a 19-channel × 60,000-sample (~4.56 MB) lock-free Single-Producer Single-Consumer (SPSC) ring buffer feeding O(N) worker-side Largest-Triangle-Three-Buckets (LTTB) downsampling over contiguous Float64 arrays.   
+
+On each update, ingestWorker.mjs increments S from even to odd (2k + 1) via Atomics.store, writes frame k into Slot_write = k mod 2, and advances S back to even (2k + 2). renderConsumerWorker.mjs reads S_1 = Atomics.load(S), copies the inactive slot, and checks S_2 = Atomics.load(S); if S_1 is odd or S_1 ≠ S_2, the reader retries optimistically without blocking ingestion. Natural alignment in SharedArrayBuffer is a cross-architecture correctness requirement, not merely an optimization: whereas x86-64 permits cross-cache-line "split locks" at the expense of global bus-locking latency spikes, ARM64 (AArch64) raises a hardware SIGBUS bus error on unaligned atomic operations.   
+
+Client CPU Architecture	Memory Ordering Model	V8 Lowered Assembly Primitives	Hardware Coherence, Barrier & Alignment Constraints
+x86-64	
+Strong (TSO — Total Store Order)
+
+Standard MOV; LOCK-prefixed or XCHG for atomic RMW
+
+Implicit load/store ordering; MFENCE emitted for full sequential consistency; unaligned split locks stall unrelated cores via bus locks.
+
+ARM64 (ARMv8.0 AArch64)	
+Weak (Relaxed Ordering)
+
+Load-Acquire (LDAR), Store-Release (STLR), LDAXR/STLXR exclusive loops
+
+One-way instruction barriers plus DMB ISH; unaligned atomics raise SIGBUS; Apple Silicon implements hardware TSO emulation.
+
+ARMv8.1+ LSE (Modern Apple/Cloud/Mobile)	
+Weak + Large System Extensions
+
+Single-instruction RMW (LDADD, SWP, CAS, CASP)
+
+Eliminates LL/SC exclusive-monitor retry livelock under multi-core contention; requires strict natural alignment.
+
+  
+Verification Caveat: Veklom's internal Audit Recording RCPT-1410 (Verification Coverage Score 0.719, two-seed zero drift) reports 100,000 updates/sec sustained zero-copy throughput (versus JSON IPC breakdown), 1.12 ms P99 latency (500 µs p50 read; 5 µs atomic lock), 0.00 MB/sec V8 GC churn (~20 MB flat RSS versus ~142.8 MB/sec for JSON IPC), and a 3/3 adversarial mutation audit pass trapping unlocked writes, IEEE 754 timestamp truncation, and stale-epoch replays. Because these measurements derive from Veklom's internal design audit rather than an independent third-party evaluation, Phase 1 rollout must replicate the 100k updates/sec harness across both x86-64 laptops and ARM64 Apple Silicon/Android hardware prior to production sign-off.   
+
+2.2 Cross-Origin Isolation (COOP/COEP) and Baseline WebTransport
+Enabling SharedArrayBuffer and multi-threaded WASM requires Cross-Origin Isolation via HTTP response headers—canonically Cross-Origin-Opener-Policy: same-origin paired with Cross-Origin-Embedder-Policy: require-corp. In enterprise portals, COEP: require-corp frequently breaks third-party images, embedded widgets, or OAuth iframe flows served without explicit Cross-Origin-Resource-Policy (CORP) opt-in. Veklom should therefore serve COEP: credentialless for Chromium and Firefox clients (allowing no-CORS cross-origin subresources without cookies or upstream CORP headers), maintain require-corp with self-hosted or CORS-proxied subresources for Safari (which lacks credentialless parity), and adopt the emerging WICG Document-Isolation-Policy: isolate-and-credentialless specification so white-labeled Veklom iframes achieve cross-origin isolation independently of host-page headers.   
+
+On the network layer, WebTransport (HTTP/3 + QUIC) became newly Baseline across all major browsers in March 2026 when Safari 26.4 shipped out-of-the-box support alongside Chrome, Edge, and Firefox, reaching 92.14% global coverage. Pairing Seqlock workers with WebTransport unreliable datagrams eliminates TCP head-of-line blocking under packet loss for high-frequency telemetry while keeping reliable QUIC streams for epoch-fenced commands and SCITT receipts.   
+
+2.3 Rendering Escalation: p5.js 2.4 (p5.strands), TypeGPU, Rive, and deck.gl v9
+The native harmonic wave canvas illustrates how Veklom scales from rapid visual prototyping to million-entity spatial workloads without altering client chrome. Every visual capsule executes inside p5.js Instance Mode (new p5(sketchFn, targetEl)), isolating setup, draw, and remove inside a private closure so multiple 2D/3D visualizers—such as a 3D Frequency & Contention Manifold, 5-axis Stability Shape, or Sovereign Perimeter spatial force field—coexist side by side without window namespace collisions.   
+
+Historically, immediate-mode p5.js capped out at 2,000–5,000 elements in 2D Canvas and 8,000–12,000 elements in WebGL at 60 FPS due to per-shape CPU draw-call dispatch. With p5.js 2.4, however, the merged instances(count) primitive-stream API and instanceIndex builtin (lowering to WGSL @builtin(instance_index)) combine with p5.strands WebGPU compute shaders (buildComputeShader, createStorage, createStorageList, and ping-pong double buffering) to move spatial state updates and vertex transforms entirely into VRAM storage buffers—rendering 1,000,000+ instanced entities in under 2.0 ms per frame with zero per-frame CPU-to-GPU transfers. One active upstream caveat applies: experimental p5.registerStrandsState shader helpers currently emit non-compiling WGSL when using ivec2() or vector equal() in WebGPU mode, so integer/boolean vector helper state must be flattened to float/scalar fields or routed to WebGL fallback until upstream WGSL generation is patched.   
+
+Beyond p5.js, Veklom layers specialized engines behind the identical capsule contract. Rive vector state machines bind operational metrics directly to ViewModel inputs, executing concurrent ambient loops, pointer-tracking deformations, and alert state transitions with zero DOM layout overhead. TypeGPU and @typegpu/sdf enforce type-safe TypeScript-to-WGSL storage schemas (eliminating manual 16-byte vec3f padding errors) while rendering resolution-independent GPU Signed Distance Field masks (opSmoothUnion, sdBox2d, sdDisk). When visual density demands multi-million-point geospatial analytics or photorealistic digital twins, validated pipelines escalate cleanly to deck.gl v9 (WebGPU/luma.gl with zero-copy GeoArrow / GPUVector bindings, GPU-side DataFilterExtension, multi-canvas ViewLayout, and ContextMenuWidget), PixiJS v8 (60,000–150,000+ elements), Three.js (100,000+ instanced meshes), or WebSplatter WebGPU 3D Gaussian Splatting (whose wait-free hierarchical radix sort achieves 2.3 ms sort latency on an RTX 3070 and 15.0 ms on MacBook Air M4 Safari—1.2× to 4.5× faster than prior web viewers).   
+
+To protect browser stability and operator ergonomics across multi-capsule workspaces, every visual module enforces a deterministic Motion Budget and VRAM Teardown Contract. Micro-feedback animations run 50–120 ms with immediate input interruptibility; drawer and contextual expansions run 200–350 ms (CubicBezier(0.2, 0.0, 0.0, 1.0)); staggered reveals run 300–450 ms (20–50 ms stagger); and all motion respects WCAG 2.3.1 (<3 Hz flash ceiling), WCAG 2.2.2 (pausable ambient loops), and prefers-reduced-motion opacity cross-fade degradation. Because browsers cap simultaneous WebGL contexts at 8 to 16 per page and JavaScript GC does not automatically reclaim native VRAM for p5.Graphics, p5.Framebuffer, or WebGL textures/buffers, every capsule must allocate storage and offscreen buffers exclusively in setup(), call noLoop() immediately when minimized or off-screen, and on unmount explicitly dispose buffers, invoke p.remove(), null references, and call gl.getExtension('WEBGL_lose_context').loseContext().   
+
+3. Hybrid Multi-Breed AI Routing and Proof-Carrying Cartridge Contracts
+The left Chat panel and the Cartridges and Routing tabs inside Pocket Knife operate as a unified multi-breed AI orchestration fabric. Rather than sending every prompt or anomaly to a single cloud model, Veklom classifies and dispatches workloads across three specialist model breeds encapsulated behind standardized ONNX Runtime Web InferenceSession contracts: Fast Triage Engines (local sub-4B models executing sub-10 ms intent classification, input validation, and semantic routing inside the browser), Builder Engines (cloud or workstation GPU models synthesizing new p5.strands capsules, spatial layouts, and connector schemas), and Adversarial Breaker Engines (independent red-team verifiers running invariant checks and deterministic replay validation before code mounts in Watch Mode).   
+
+3.1 Browser Edge AI Performance Floors and Two-Layer Caching
+Deploying local Fast Triage models (Qwen3.5-0.8B q4 at ~850 MB or Gemma 4 E2B q4f16 at ~3.4 GB) without stuttering the harmonic wave canvas requires four strict architectural safeguards derived from 2026 browser AI deployment benchmarks:
+
+Mandatory Dedicated Web Worker Isolation: Under WASM fallback, session.run() runs synchronously without yielding to the macrotask queue, causing React to batch every setState until generation completes. Hosting Transformers.js / ONNX Runtime Web inside a dedicated Web Worker and streaming tokens via postMessage({ type: 'token', token }) guarantees progressive UI rendering across both WebGPU and WASM.   
+
+WebGPU Primary, WASM Universal Fallback, WebNN Progressive Enhancement: WebGPU is production-ready across Chrome (113+), Edge (113+), Firefox (147+), and Safari (26+) (~77% global coverage; Linux Chrome/Edge still requires a flag). Independent developer benchmarks report WebGPU achieving 10–15× faster decode than WASM—30–60 tok/s on desktop and 15–25 tok/s on mobile (Pixel 9a), with 1–3 s time-to-first-token (TTFT) on desktop versus 10–30 s on WASM. By contrast, WebNN remains behind browser flags in Chrome and Edge (its Chrome origin trial ended in March 2026) and has no implementation in Firefox or Safari as of late 2026. Production UX must therefore design for real hardware floors—8–12 tok/s on mid-range integrated Intel GPUs and 3–6 tok/s on older iPhones via WASM—while opportunistically enabling WebNN (navigator.ml) with MLTensor zero-copy GPU IO binding when available.   
+
+Two-Layer Sharded Caching and Static Export: A hand-written Service Worker (sw.js) caches the static app shell (HTML/JS/CSS) while explicitly skipping HuggingFace URLs, .onnx, and .onnx_data weight shards (chunked in 50–100 MB files for parallel HTTP/2 downloads and resumable ETA progress UX). Model weights reside solely in the Browser Cache API or OPFS (never precached in the Service Worker install step) with automated stale-version cleanup (clearOldModelVersions), while Next.js static export (output: 'export') bypasses 250 MB serverless function caps.   
+
+Zero-State-Mutation Model Swaps: Standardizing execution on InferenceSession contracts allows operators to hot-swap local weights or cloud escalation rules inside the Routing tab without resetting canvas state or dropping Seqlock telemetry frames.   
+
+3.2 Proof-Carrying Cartridge Mount Contracts
+Screenshot 2 displays four concrete Proof-Carrying Cartridges inside the Cartridges tab. Every cartridge behaves as an untrusted supply-chain artifact until verified against its pinned SHA-256 digest, TypeGPU schema, and SCITT COSE_Sign1 registration statement:   
+
+Cartridge Name (Screenshot 2)	Category & Observed Digest Prefix	Runtime Execution Target	Glass-Box Invariant & Mount Contract
+Live Host & Runtime Telemetry	Telemetry (sha256:0bc1b302216e5a2a)	Governed Enterprise Bridge → Express server heap, RSS, CPU load, event-loop lag + live canvas frame-time ms	
+Binds read-only to Seqlock SAB Slot 0/1; enforces BigInt64Array timestamp bounds and zero main-thread JSON parsing.
+
+Spatial-Grid Compute Field	Compute (sha256:4243f4973e6aa11e)	2,400 flat-TypedArray particles with O(N) spatial grid partitioning; probes WebGPU vs. WASM/CPU ms/step	
+Validates storage-buffer index bounds and TypeGPU binary schema prior to WGSL dispatch; degrades cleanly to WebGL/WASM.
+
+Enterprise Data Connector	Enterprise Data (sha256:04c7eeaf2a14ab89)	Live Express /api/workspace/records + BigQuery / Snowflake / Redshift warehouse adapters	
+Executes asynchronously off the Seqlock hot path; maps columnar outputs via Apache Arrow Flight / GeoArrow zero-copy views at scale.
+
+Spatial Mini-OS Desktop	OS / App (Canvas-native OS layer)	Draggable multi-window operating surface rendered directly on the p5.js canvas with live telemetry, command log, and workspace dock	
+Enforces Zone 1 Admin-Pinned locks, 300 ms header grab, 24 px / 195 px magnetic orthogonal bus wiring, and explicit WEBGL_lose_context teardown on unmount.
+
+  
+4. Sieve-Hardened External Integration and Transport Boundaries
+Protecting the 100,000 updates/sec Seqlock hot path requires isolating slow SaaS RPCs and fragile optical probes inside Veklom's Backends tab so external bottlenecks never stall live Watch Mode rendering.   
+
+4.1 Google Apps Script Workspace Connector Quotas (Verified November 2026)
+Official Google Apps Script documentation (verified November 2026) confirms hard infrastructure ceilings that render Apps Script strictly unsuitable for real-time telemetry streaming or high-concurrency web hosting. Every script execution hard-terminates at 6 minutes on both consumer and paid Google Workspace accounts (legacy 30-minute early-access allowances are retired), custom Sheets functions and Google Workspace add-ons cap at 30 seconds/execution, and client-side HTML Service google.script.run RPCs cap at 10 concurrent active calls (queuing the 11th until an active call completes).   
+
+Concurrency and daily trigger ceilings impose an even tighter architectural boundary. Simultaneous executions cap at 30 per user and 1,000 per script project. Crucially, deploying an Apps Script Web App as "Execute as: Me" routes every visitor through the single owner's 30-execution ceiling—empirical concurrency tests hit exec qps rate-limit errors at 29 concurrent workers. Installable trigger runtime is capped at 90 minutes/day (consumer) and 6 hours/day (21,600 seconds/day for Workspace)—meaning 8,000 concurrent users drawing from an account trigger pool would exhaust the entire daily quota in 2.7 seconds per user (21,600 / 8,000 = 2.7 s). Within Veklom, Apps Script is therefore restricted solely to asynchronous Workspace intake and Card UI human approvals: using batched getValues() / setValues() array I/O (40–60× faster than cell-by-cell loops), CacheService (up to 100 KB/key, 6-hour TTL), minimal LockService critical sections with optimistic revision checks, and trailing-underscore private helpers (privateFunction_()) pushing asynchronous webhooks to the Express API bridge.   
+
+4.2 Counterfactual Quantum Communication (CQC) and MCP Probe Limits
+Experimental evaluations of Counterfactual Quantum Communication (nested Chained Quantum Zeno Effect / SLAZ protocols) establish a strict physical throughput boundary orders of magnitude below enterprise telemetry. Integrated silicon quantum photonic chip demonstrations (operating with M = 3, N = 6 nested interferometers and superconducting nanowire single-photon detectors) transmit at 1 to 5 seconds per bit—taking ~41.7 minutes (2,500 pixels × 1 s/bit) for a 50×50 pixel logo, with experimental bit-0 and bit-1 transmission success probabilities of 74.2 ± 1.6% and 85.1 ± 1.3%, and counterfactual violation probabilities of 1.1%–2.4% on programmable nanophotonic processors (with Veklom's internal design corpus additionally noting 1549.32–1550 nm SOI operating regimes with 0.17% leakage and 11–17 dB optical loss). Veklom therefore quarantines CQC strictly behind an asynchronous Counterfactual MCP diagnostic probe (stdio/HTTP) for noise-sensitive QPU or pre-flight optical checks, barring it from general telemetry or Watch Mode critical-path alerts.   
+
+Transport Channel / Connector	Verified Physical / Platform Ceiling	Permitted Veklom Role (Backends Tab)	Strictly Prohibited Use
+WebTransport (HTTP/3) + Seqlock SAB	
+100,000+ updates/sec; 1.12 ms P99; 0% TCP HoL blocking; 92.14% browser coverage
+
+Primary Watch Mode telemetry bus, spatial rendering, reliable control frames
+
+None (primary hot path)
+Express API + Arrow / Warehouse Adapters	
+Request/batch latency (ms–sec); BigQuery, Snowflake, Redshift columnar queries
+
+Asynchronous Enterprise Data Connector cartridge hydration and GeoArrow zero-copy views
+
+Synchronous polling inside draw() loop
+Google Apps Script / Workspace Add-ons	
+6 min script cap; 30 s add-on cap; 10 concurrent google.script.run; 30/user & 1,000/script cap; 6 hr/day Workspace trigger pool
+
+Batched getValues/setValues intake, Card UI approvals, CacheService-backed async webhooks
+
+High-frequency telemetry polling; multi-user "Execute as Me" web hosting
+
+Counterfactual Quantum (CQC) / MCP Probe	
+≤1 bit/sec (1–5 s/bit); ~42 min per 50×50 image; 11–17 dB loss; 74.2%–85.1% single-shot fidelity; noise-sensitive
+
+Specialized low-bandwidth optical/QPU diagnostic probes
+
+General telemetry streaming or Watch Mode critical alerts
+
+  
+5. Authoritative Cryptographic Governance, PQC Agility, SCITT Receipts, and 2cVM Isolation
+Surfaced cleanly through the Proof Slab and Glass-Box tabs inside Pocket Knife, Veklom pairs millisecond-scale client rendering with tamper-evident command governance, lock-free post-quantum algorithm agility across cloud and edge silicon, standardized transparency logs, and hardware-enforced mutual sandboxing.
+
+5.1 Epoch-Fenced HTTP 423 E-Stop, RFC 8785 Canonicalization, and Glass-Box Invariants
+Because human displays lag live backend execution by milliseconds, every outbound Emergency Stop or Override issued from Zone 1 (right-click menu or Glass-Box tab) carries a monotonic target epoch E_cmd and a unique idempotency key evaluated atomically against the authoritative system epoch E_sys:   
+
+Validity
+(
+E
+cmd
+)
+=
+{
+ACCEPT
+,
+if 
+E
+cmd
+>
+E
+sys
+REJECT (HTTP 423 Locked)
+,
+if 
+E
+cmd
+≤
+E
+sys
+Validity(E 
+cmd
+​
+ )={ 
+ACCEPT,
+REJECT (HTTP 423 Locked),
+​
+  
+if E 
+cmd
+​
+ >E 
+sys
+​
+ 
+if E 
+cmd
+​
+ ≤E 
+sys
+​
+ 
+​
+ 
+Stale or replayed epochs (E_cmd ≤ E_sys) fail closed with HTTP 423 (Locked); valid commands advance E_sys = E_cmd, halt producer writes, and seal canonical state snapshots. Snapshots are canonicalized under RFC 8785 (JSON Canonicalization Scheme / JCS)—UTF-16 lexicographic key sorting, zero whitespace, deterministic ECMAScript number formatting, UTF-8 without BOM—validated via Two-Seed Deterministic Replay, hashed with SHA-256, and sealed with 128-bit AES-256-GCM authentication tags. Before executing any dynamic shader or Proof-Carrying Cartridge, Veklom enforces three Glass-Box Runtime Invariants to avoid silent "Black-Box Trap" corruption: WebGPU storage-buffer index bounds verification, TypeGPU binary schema attestation, and deterministic seed-to-output replay verification. For autonomous agent fleets, AISS v2.0 links these records into hash-chained Verifiable Decision Records (VDRs) with TrustGate human escalation and hybrid post-quantum signatures (ML-DSA-65 + Ed25519 + ML-KEM-768).   
+
+5.2 Lock-Free PQC Hot-Swapping, Firecracker Rotation, and Constrained-Edge Silicon
+Transitioning to NIST's finalized August 2024 post-quantum standards—FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA)—without lock contention or service restarts requires separating cloud-worker agility from constrained-edge microcontroller physics.   
+
+
+On cloud workers, replacing rwlock with Read-Copy-Update (RCU) over AtomicPtr<PqcSignatureVTable> prevents cross-core cache-line bouncing during live algorithm swaps. Signature buffers are pre-allocated to the worst-case 49,856 bytes (SLH-DSA-256f), orchestrator upgrades publish new vtables via Ordering::Release, and Epoch-Based Reclamation (EBR) plus Hazard Pointers defer freeing retired vtables until all in-flight readers exit the prior epoch. High-throughput internal APIs standardize on ML-DSA-65 (1,952 B public key, 4,032 B private key, 3,309 B signature; ~100 µs server keygen, ~250 µs sign, ~80 µs verify; ~5.1 average Fiat-Shamir rejection-sampling iterations; ~80 KB thread stack headroom) running on asynchronous queues isolated from I/O event loops, whereas hash-based SLH-DSA-128s/256s (7,856–29,792 B signatures) anchors root CAs and long-lived archival logs. Two compliance realities govern deployment as of December 2026: public WebPKI browsers still do not trust native ML-DSA leaf certificates—confining ML-DSA to internal enterprise PKI, cartridge signing, and COSE receipts alongside RFC 10073 (November 2026) composite X.509 ML-DSA—and US National Security Systems under CNSA 2.0 mandate ML-DSA-87 (4,627 B signature) while excluding SLH-DSA.   
+
+Across Firecracker microVMs, Veklom executes five-phase key rotation—rotating Primary (SK_i), Candidate (SK_{i+1}), and Retired (SK_{i-1}) keys over overlapping grace windows by transmitting 32-byte FIPS 204 seeds (rather than 4,032-byte expanded keys) over vsock/gRPC or mmap, expanding via KeyGen_internal inside guest RAM, flipping via RCU, refreshing warm-pool snapshots (CreateSnapshot, <100 ms boot), and scrubbing retired keys via volatile zeroization (zeroize(drop)), orchestrated by SPIFFE/SPIRE attestation and xDS streaming. Critical Snapshot CSPRNG Security Trap: Official Firecracker snapshotting guidance warns that cloning a single snapshot into multiple microVMs without reseeding duplicates guest PRNG state—directly jeopardizing hedged ML-DSA randomness and AES-GCM nonces. Guest kernels MUST run Linux 5.18+ (x86 ACPI) or Linux 6.10+ (ARM64 DeviceTree) with Firecracker's VMGenID, VMClock (vm_generation_counter), and virtio-rng enabled so every restored microVM clone automatically reseeds /dev/urandom before signing.   
+
+On constrained 32-bit edge silicon (ARM Cortex-M0+ / RP2040, 264 KB SRAM, lacking 64-bit multiply and SIMD), isolated PQClean benchmarks (arXiv:2603.19340 at 125 MHz) confirm that ML-KEM-512 completes a full handshake in 35.7–36.3 ms (9.94 ms keygen, 11.79 ms encaps, 14.53 ms decaps; 2.83–2.87 mJ; CV <1.5%), scaling to 56.6 ms for ML-KEM-768 and 85.7 ms for ML-KEM-1024 (with Veklom's internal v5 envelope budgeting up to 68.4 ms and 104.2 ms at 133 MHz). This delivers a 17× speedup and 94% energy reduction over mbedTLS ECDH P-256 (~606.9–617.1 ms, ~47.1–47.8 mJ) while incurring only a 1.8×–2.0× slowdown relative to Cortex-M4. Conversely, ML-DSA rejection sampling on Cortex-M0+ induces 61.2%–73.5% CV (spiking to 1,114.7–1,125 ms P99 on ML-DSA-87) and exposes exact loop iteration counts via wall-clock timing, barring on-device ML-DSA from hard real-time control loops. For Class-0/Class-1 sensors with minimal RAM, adopting NIST SP 800-232 (Ascon-AEAD128, finalized August 2025) with gateway proxy offloading cuts RP2040 peak stack from 9.4 KB to 3.2 KB, total RAM from 12.1 KB to 6.8 KB, encryption energy to 0.08 mJ, negotiation traffic by 67% (~2.4 KB to ~0.8 KB), and handshake round-trips by 50% (4× to 2×), while proxy nodes execute PQC key establishment in 42 ms average (187 ms max). Production RP2040 deployments must also replace the non-certified ring oscillator (ROSC) with a NIST SP 800-90A DRBG.   
+
+5.3 Standardized SCITT (RFC 9942/9943), Vaara, and Sello Notarization
+Veklom's Proof Slab integrates three complementary receipt layers while calibrating each to its December 2026 standardization status and verification boundaries:
+
+Receipt Layer	Standard & Status (Dec 2026)	Cryptographic Mechanics & Verified Benchmarks	Critical Verifier & Threat-Model Caveats
+IETF SCITT & COSE Receipts	
+RFC 9943 & RFC 9942 (IETF Standards Track, published June 2026); draft-chamayou-scitt-cose-sign (July 2026)
+
+Enveloped COSE_Sign1 (CBOR tag 18; tag 98 for multi-issuer joint statements) using IANA headers 394 (receipts), 395 (vds), 396 (vdp) carrying Merkle inclusion (-1) and consistency (-2) proofs; CCF (vds = 2) TEE persistence + VeritasChain VCP (draft-kamimura-scitt-vcp-07, Nov 2026, individual I-D) append-only ERASURE events for GDPR crypto-shredding.
+
+RFC 9942 signs only the Merkle root; tree_size and leaf_index sit in unprotected vdp headers and authenticate only via root recomputation. Receipts do not self-specify leaf-hashing entry rules or trusted service keys—verifiers must pin both out-of-band (tracked in VCP issue #37).
+
+Vaara Decision-Execution Pairs	
+draft-sirkkavaara-vaara-receipt-15 (Nov 1, 2026; active individual I-D, not yet WG RFC)
+
+Splits pre-action decision receipt (allow/refusal) from post-action execution receipt (outcomeDerived) bound by mandatory backLink, JCS RFC 8785 canonicalization, monotonic completeness (runningCount == seq + 1), and optional parallel PQC sigSuite ("ES256+ML-DSA-65" or "RS256+ML-DSA-65").
+
+Envelope alg and inner asserted-block alg must match before key lookup; downstream gates fail closed on evidenceRef.digest mismatch or sequence gaps.
+
+Sello Notarized Agents	
+arXiv:2606.04193 (Juan Figuera, May/June 2026; open protocol)
+
+Inverts trust boundary ("a diary is not an audit"): receiving service signs COSE_Sign1 (Ed25519), HPKE-seals body (RFC 9180: X25519 + HKDF-SHA256 + ChaCha20-Poly1305) to owner_hpke_pk from agent's JWS token, publishes to witness-cosigned Merkle log indexed by sello_token_ref with log-integrated timestamp revocation checks. Benchmarks: ~0.45 ms median service creation (0.449–0.479 ms; worst p99 3.073 ms); ~0.28 ms owner verification (100k receipts in ~32 CPU s).
+
+The 467 B wire envelope cited in Veklom v5 is not stated in the arXiv paper text. Cannot detect suppression attacks (agent omits API call), vulnerable to service key compromise/collusion, depends on third-party service adoption, and exposes unencrypted header metadata (kid, sello_token_ref, sello_log_url) to log observers.
+
+  
+5.4 Two-Way Confidential VMs (2cVM), RVM Hypervisor, and Physical DDR5 Defenses
+For multi-party execution across mutually distrustful organizations or untrusted AI workloads, Veklom pairs Two-Way Confidential VMs (2cVM) (arXiv:2606.10615, Thijsman et al., IEEE Access) with the Rust type-safe RVM Hypervisor Core (EL1/EL0 hardware MMU isolation). 2cVM combines AMD SEV-SNP (protecting workloads from an untrusted host at <3% general overhead and 0.77% on pure arithmetic benchmarks) with the WebAssembly Component Model (wasmtime + wac, protecting co-resident tenants from each other at 5.36% on arithmetic—6.18% combined versus 4.18 × 10⁵% for FHE), governed by an immutable Commitment Manifest locked at launch (/lock, /attestation, /application) bound to the hardware attestation report (SHA-256(Nonce) | SHA-256(PK_signing)) and executing in volatile memory (/deps/, /data/, /output/). Crucially, Thijsman et al. note that the Wasm execution layer imposes roughly 2× overhead on write-heavy and random-access memory workloads; Veklom must therefore keep high-churn ring buffers outside random-write Wasm sandboxes while confining 2cVM Wasm components to arithmetic verification, policy gates, and AI guardrails.   
+
+Deployment threat models must also reflect three 2025–2026 physical bus-interposer breaks against hardware TEEs: Battering RAM (Black Hat EU Dec 2025 / IEEE S&P May 2026) bypasses AMD SEV-SNP boot-time alias checks via low-cost dynamic memory aliasing; TEE.fail (IEEE S&P May 2026) captures DDR5 memory-bus transactions via a portable 17-inch briefcase interposer to extract attestation keys from TDX, SEV-SNP, and GPU TEEs; and DDRop (ACM CCS Sept/Nov 2026) breaks Intel TDX and AMD SEV-SNP by dropping DDR5 writes. Accordingly, 2cVM protects robustly against remote host compromise and co-tenant snooping, but defending against physical datacenter adversaries requires combining 2cVM with multi-party witness cosigning, external SCITT/VCP anchoring (Gold 1-hour / Platinum 10-minute cadence), and short-lived SPIFFE credentials.   
+
+6. Regulatory Compliance, Dual-Lease Workforce Architecture, and Financing Mechanics
+High-throughput client telemetry and cryptographic notarization still erode operational quality if AI tools are layered onto an obsolete 8–10 hour monitoring shift. MIT economists Daron Acemoglu and Simon Johnson (Power and Progress) demonstrate historically that boosting average output per worker via automation fails to lift wages or labor demand unless technology raises worker marginal productivity by creating complementary human tasks. Empirical 2026 studies reinforce this dynamic: an eight-month UC Berkeley Haas field study (Ranganathan & Ye, HBR Feb 2026, n = 200) found that generative AI intensified work through expanded scope, work creeping into lunch and breaks, and parallel multi-agent threads—triggering spikes in burnout, anxiety, and decision paralysis by Month 6—while ActivTrak Productivity Lab's October 2026 vendor telemetry (n = 9,140) documented up to 90-minute longer workdays and 22% shorter focus sessions (37.8 min versus 48.2 min) among heavy AI users.   
+
+
+6.1 EU AI Act Compliance by Design (December 2, 2027 Annex III Deadline)
+The European Commission's AI Omnibus entered into force on July 27, 2026, setting December 2, 2027 as the binding compliance date for Annex III high-risk AI systems (and August 2, 2028 for Annex I product-embedded high-risk AI). Veklom satisfies core compliance articles natively through Zone 1 locks and the Proof Slab / Glass-Box tabs without crowding the spatial stage: Article 14(4)(b) (anti-automation bias) is addressed by surfacing confidence distributions, provenance tags, and evidence digests alongside recommendations; Article 14(4)(d) (real-time stop and override) is enforced by Admin-Pinned HTTP 423 E-Stops emitting gap-evident Vaara + SCITT (RFC 9942) pairs; Article 14(4)(a) (system-specific competency) is documented via production-identical Studio Mode simulator certification (Tier 1 Triage Operator, Tier 2 Cross-System Specialist, Tier 3 Critical Sign-Off Specialist) before live authority is granted; and Articles 12 & 13 alongside eIDAS and GDPR are satisfied via contiguous Vaara logs, optional RFC 3161 eIDAS-qualified timestamps, digest-only anchoring, and VCP ERASURE events.   
+
+6.2 Dual-Lease Ergonomics, IP HoldCo DEMPE Substance, and Verified 2026 Grants
+Veklom enforces two distinct human operating leases inside the Glass-Box tab. Watch Mode Global Relays (4–6 Hour Peak Shifts) apply insights from Toyota Service Centre Gothenburg (+25% profitability on 6-hour days) and 4 Day Week Global trials (69%–71% burnout reduction, ~57% turnover reduction, and 15%–35% revenue gains contingent on workflow redesign rather than compressing five days into four), rotating focused APAC, EMEA, and AMER operators while paired AI agents triage routine volume and compile handover digests. Studio Mode Discovery Leases (120-Minute Hard Cap) constrain high-novelty simulator authoring, Sieve audits, and adversarial falsification to 120-minute blocks with mandatory context resets—based on Veklom's internal 84.5-hour discovery logs indicating an Inverted-U yield peak at 120 minutes (3.05 novel findings/hr, 2.6/hr verified yield, 12% drift risk) degrading beyond 180 minutes. (Both the 120-minute yield curve and the CFO benchmark projecting ~2× net return from cutting exception review rates from 18% to 6% originate from Veklom's internal design specifications and should be empirically tracked during Phase 2 pilots.)   
+
+Separating Veklom's Core IP Holding Entity from Regional Operating Entities (managing local W-2 payroll and enterprise SLAs) under IRC Section 482 and OECD Transfer Pricing Guidelines requires rigorous DEMPE operational substance (Development, Enhancement, Maintenance, Protection, Exploitation). Automated risk-scoring models used by the IRS, HMRC, and OECD authorities target nominal "$1 IP transfers" and shell holdcos lacking real engineering leadership and risk-control capacity, triggering 100% profit reattribution and 20%–40% penalties. Veklom's IP HoldCo must employ core architecture/guardrail personnel, commission an independent ex-ante valuation (CUP, TNMM, or Profit Split) prior to IP migration, and maintain contemporaneous transfer-pricing documentation.   
+
+Jurisdiction & Program	Status & Active Window	Verified Funding Cap & Cost-Share	Key Eligibility & Operational Constraints
+Canada Federal Reskilling Package (LMDAs)	
+Active (announced Sept 5, 2025; 3-year rollout)
+
+$450M federal allocation targeting up to 50,000 workers
+
+Delivered through provincial Labour Market Development Agreements for employer-based training and short courses.
+
+Canada Workforce Retention & Retraining Program (WRRP)	
+Active (Oct 2026–Mar 2028; launched Oct 22, 2026 within $3.5B package)
+
+Up to $1,000 per participating employee (training/admin) + EI Work-Sharing & income top-up
+
+Open to all sectors facing economic/tariff challenges; targets ~20,000 averted layoffs across >2,300 employers; allows up to 152 cumulative weeks.
+
+Ontario Job Grant (OJG)	
+Active (redesigned May 4, 2026; ongoing intake)
+
+Up to $10,000/trainee (≥100 staff pay 50%; <100 pay ≥1/6); up to $15,000/trainee (up to 100% funded) for <100 staff hiring/training previously unemployed workers
+
+Accepts ≤25 participants per individual employer application; requires ≥1 yr physical Ontario business presence, WSIB/liability insurance, and delivery via an eligible third-party Ontario training provider (public college, university, registered career college, or union centre operating ≥2 yrs)—requiring Veklom to partner with a qualifying Ontario institution rather than self-billing.
+
+US WIOA & H.R. 10044	
+WIOA active; H.R. 10044 introduced Aug 6, 2026 (proposed bill only)
+
+State/local WIOA incumbent-worker grants vary by jurisdiction; H.R. 10044 (AI Tax and Work Protection Act) unenacted
+
+Budget solely on active WIOA incumbent-worker grants; treat H.R. 10044 as potential future legislative tailwind.
+
+  
+7. Cross-Layer Integration Friction and Phased Verification Roadmap
+Unifying these layers beneath the native two-screen interface hinges on resolving five cross-layer friction points during engineering execution. First, Cross-Origin Isolation must deploy COEP: credentialless on Chromium/Firefox alongside self-hosted or CORS-proxied subresources under require-corp on Safari, surfacing self.crossOriginIsolated status inside the Backends tab. Second, pointer disambiguation must keep desktop right-click / trackpad two-finger taps bound to the shared @radix-ui portal menu while restricting 300 ms touch grabs to capsule headers and routing touch context menus to 650 ms empty-canvas holds or a subtle ··· corner trigger. Third, client-side AI degradation must default to WebGPU Web Workers with WASM SIMD fallback tuned for 8–12 tok/s integrated-GPU and 3–6 tok/s mobile WASM floors, treating WebNN as progressive enhancement. Fourth, cryptographic latency and randomness isolation must keep ML-DSA signing off real-time edge loops (ML-KEM-512 / Ascon-AEAD128 at the edge; async RCU queues in the cloud), mandate VMGenID + virtio-rng CSPRNG reseeding on every Firecracker restore, and explicitly pin SCITT leaf-entry rules and service keys in Proof Slab. Fifth, 2cVM memory routing must limit Wasmtime sandboxes to arithmetic and policy gates (~6% overhead) while avoiding write-heavy random-access loops (~2× Wasm penalty) and pairing 2cVM with external SCITT/VCP anchoring to mitigate physical DDR5 bus interposers.   
+
+Rollout Phase	Core Engineering, UI & Operational Actions	Hard Verification Gate / Deliverable
+Phase 1: Minimalist Chrome, Seqlock Runtime & FinOps Baseline (Months 1–3)	
+Lock invariant native UI (Chat/Code/Presets..., dark spatial stage, bottom transport bar) with shared @radix-ui right-click menu and 5-tab Pocket Knife drawer; deploy COOP/COEP headers, 64/128-byte aligned SPSC Seqlock SAB workers, p5.js 2.4 instances() / p5.strands WebGPU compute, Web Worker ONNX/Transformers.js Fast Triage + two-layer Cache API; deploy ML-KEM-512 / Ascon-AEAD128 edge handshakes and async ML-DSA-65 RCU worker queues; complete ex-ante IP HoldCo valuation and DEMPE staffing plan.
+
+Baseline FinOps ROI sign-off; 10k–100k updates/sec burst harness reproduced across x86-64 and ARM64 (zero SIGBUS, ≤1.12 ms P99, 0% tearing, 0 MB/s GC churn, 3/3 mutation kill rate); <16.67 ms (60 FPS) harmonic + 1M-instance WebGPU frame budget; 36 ms RP2040 KEM / 1.2 ms Ascon proxy verification.
+
+Phase 2: Proof-Carrying Cartridges, SCITT/2cVM & Studio Pilot (Months 4–6)	
+Enable SHA-256 cartridge mounting (Live Host Telemetry, Spatial-Grid Compute, Enterprise Data Connector, Spatial Mini-OS Desktop) with Glass-Box invariants; launch 28-second onboarding and 120-min Studio Lease Timers; activate Admin-Pinned HTTP 423 E-Stops, RFC 9942/9943 COSE/CCF receipts with pinned entry rules, Vaara-15 backLink pairs (ES256+ML-DSA-65), Sello HPKE notarization, 2cVM Commitment Manifests, Firecracker 5-phase rotation with VMGenID reseeding, batched Apps Script intake, and isolated CQC/MCP probes.
+
+Auditable EU AI Act (Art. 12/13/14) dossier ahead of Dec 2, 2027 deadline; <100 ms Firecracker rotation passing CSPRNG clone-divergence audit; verified WEBGL_lose_context teardown (0 MB VRAM growth across 50 mount/unmount cycles); Sello ~0.45 ms create / ~0.28 ms verify baseline; 2cVM arithmetic overhead verified with zero random-write hot-path regressions.
+
+Phase 3: Global Watch Relay, WebTransport Scale & Subsidy Capture (Months 7–12)	
+Activate 4–6 hour Follow-the-Sun Watch Mode relays across APAC, EMEA, and AMER with Tier 1–3 certifications and W-2 payroll integration; enable Baseline WebTransport HTTP/3 datagrams, deck.gl v9 GeoArrow / WebSplatter volumetric escalation, SPIFFE/xDS credential streaming, and AISS v2.0 continuity; file WRRP ($1,000/worker, Oct 2026–Mar 2028), Ontario Job Grant ($10k–$15k via qualifying Ontario third-party college partner), federal $450M LMDA, and US WIOA incumbent-worker claims.
+
+Continuous 24/7 global relay live with automated shift handovers and verified <1.0 app switches/hr embedded focus metric; W-2 payroll & grant disbursement reconciliation; multi-region lock-free PQC failover drill (ML-DSA-65 ↔ SLH-DSA) with zero dropped canvas frames.
+
+  

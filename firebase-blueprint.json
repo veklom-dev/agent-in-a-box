@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated VEKLOM studio operator profile with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Operator display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified operator email (PII isolated to owner/admin)"
+        },
+        "locale": {
+          "type": "string",
+          "enum": ["en-CA", "fr-CA"],
+          "description": "Preferred Canadian institutional locale"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "displayName", "email", "locale", "createdAt", "updatedAt"]
+    },
+    "CloudWorkspace": {
+      "title": "CloudWorkspace",
+      "description": "Saved VEKLOM Agent In A Box studio snapshot persisted across sessions and devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Workspace snapshot title"
+        },
+        "cartridgeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Active cartridge or preset identifier"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "description": "Saved p5.js sketch source code"
+        },
+        "draftingGrid": {
+          "type": "string",
+          "enum": ["none", "midnight-dots", "drafting-green", "blueprint-steel"],
+          "description": "Active pure-CSS drafting grid preset"
+        },
+        "authorityMode": {
+          "type": "string",
+          "enum": ["studio", "watch"],
+          "description": "Three-Zone authority mode"
+        },
+        "locale": {
+          "type": "string",
+          "enum": ["en-CA", "fr-CA"],
+          "description": "Saved interface locale"
+        },
+        "epoch": {
+          "type": "number",
+          "description": "Monotonic governance epoch at save time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "cartridgeId",
+        "code",
+        "draftingGrid",
+        "authorityMode",
+        "locale",
+        "epoch",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {"$ref": "#/entities/UserProfile"},
+      "description": "Private operator profiles (PII strictly restricted to owner or admin)."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": {"$ref": "#/entities/CloudWorkspace"},
+      "description": "User-owned saved VEKLOM Agent In A Box studio workspaces."
+    }
+  }
+}

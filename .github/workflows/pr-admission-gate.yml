@@ -1,0 +1,113 @@
+name: pr-admission-gate
+on:
+  pull_request_target:
+    # Include `edited` so updating the PR body re-evaluates linked-issue approval
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  pull-requests: write
+  issues: read
+  contents: read
+
+concurrency:
+  group: pr-admission-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check-contributor-friction:
+    runs-on: ubuntu-latest
+    steps:
+      # INVARIANT: Never checkout PR head ref or execute untrusted PR code under pull_request_target.
+      # Pin actions/github-script to a verified full 40-char commit SHA (kept current by Renovate).
+      - name: Gate unverified external PRs (fail-closed)
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const assoc = pr.author_association;
+            const isTrusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(assoc);
+            if (isTrusted) return;
+
+            // Allowlist verified dependency automation bots
+            const trustedBots = new Set(['dependabot[bot]', 'renovate[bot]']);
+            if (pr.user.type === 'Bot' && trustedBots.has(pr.user.login)) return;
+
+            // Fail closed above GitHub's 3,000-file listFiles API ceiling
+            if (pr.changed_files > 3000) {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number: pr.number,
+                labels: ['needs-maintainer-triage', 'unverified-external']
+              });
+              core.setFailed(`PR modifies ${pr.changed_files} files (exceeds API audit limit).`);
+              return;
+            }
+
+            // Paginate across all changed files to prevent >30-file padding evasion
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo,
+              pull_number: pr.number,
+              per_page: 100
+            });
+
+            const sensitiveRe = new RegExp(
+              [
+                '(^|/)(\\.github|\\.devcontainer|auth|crypto|security)/',
+                '(^|/)src/(webgl|webgpu|strands)/',
+                '(^|/)CODEOWNERS$',
+                '(^|/)(\\.npmrc|renovate\\.json)$',
+                '(^|/)(package\\.json|package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|bun\\.lockb?)$',
+                '(^|/)(rollup\\.config\\..*|vite\\.config\\..*|tsconfig\\.json)$',
+                '(^|/)(Dockerfile.*|Makefile)$'
+              ].join('|'),
+              'i'
+            );
+
+            // Inspect both current filename and previous_filename to block rename evasion
+            const touchesSensitive = files.some(f =>
+              sensitiveRe.test(f.filename) ||
+              (f.previous_filename && sensitiveRe.test(f.previous_filename))
+            );
+
+            // Require an OPEN linked issue bearing an explicit maintainer approval label
+            const issueMatches = [...(pr.body || '').matchAll(/\b(?:closes|fixes|refs)\s+#(\d+)\b/gi)];
+            let hasApprovedIssue = false;
+            for (const m of issueMatches.slice(0, 5)) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  ...context.repo,
+                  issue_number: Number(m[1])
+                });
+                const isApproved =
+                  issue.state === 'open' &&
+                  !issue.pull_request &&
+                  issue.labels.some(l => l.name === 'accepted-for-pr');
+                if (isApproved) {
+                  hasApprovedIssue = true;
+                  break;
+                }
+              } catch {
+                // Non-existent or inaccessible issue counts as unapproved
+              }
+            }
+
+            const labelsToAdd = [];
+            const reasons = [];
+            if (touchesSensitive) {
+              labelsToAdd.push('touches-sensitive-path');
+              reasons.push('modifies security, renderer, build, or dependency files');
+            }
+            if (!hasApprovedIssue) {
+              labelsToAdd.push('missing-approved-issue');
+              reasons.push('no open linked issue labeled `accepted-for-pr`');
+            }
+
+            if (reasons.length > 0) {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number: pr.number,
+                labels: ['needs-maintainer-triage', 'unverified-external', ...labelsToAdd]
+              });
+              // Required branch-protection check fails so labeling actually blocks merge
+              core.setFailed(`Blocked external PR: ${reasons.join('; ')}.`);
+            }

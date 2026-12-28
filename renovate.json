@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "10 days",
+  "internalChecksFilter": "strict",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "labels": ["security-cve-critical-verified"]
+  },
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Pin all GitHub Actions to immutable 40-char commit SHAs",
+      "matchManagers": ["github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "Group non-major devDependencies (e.g., Playwright, bundlers) to reduce triage load",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev-dependencies-non-major"
+    },
+    {
+      "description": "Require manual AppSec/steward review on major upgrades to Tier-0 audio/graphics deps",
+      "matchPackageNames": ["tone", "rollup", "esbuild", "@playwright/test"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["needs-maintainer-triage", "tier0-major-upgrade"]
+    }
+  ]
+}

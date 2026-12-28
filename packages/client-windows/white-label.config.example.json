@@ -1,0 +1,11 @@
+{
+  "tenantId": "acme-industrial-canada",
+  "brandName": "ACME Governed Studio (Powered by VEKLOM)",
+  "accentHex": "#22D3EE",
+  "defaultLocale": "en-CA",
+  "defaultPresentationLevel": "simple",
+  "allowExternalTelemetry": false,
+  "enforcePlane2Gate": true,
+  "enforceEpochEStop": true,
+  "preserveP5LgplAttribution": true
+}
