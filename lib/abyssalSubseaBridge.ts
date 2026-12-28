@@ -10,19 +10,19 @@
 import {
   evaluateQuietCorridorPolicy,
   solveExactQ16MvdrBeamformer,
-} from '../../abyssal-dual-band-blueprint/src/lib/exactSubseaMath';
+} from './abyssal/lib/exactSubseaMath';
 import {
   createInitialSubseaState,
   stepSubseaSimulation,
-} from '../../abyssal-dual-band-blueprint/src/lib/subseaEkfEngine';
-import { runCompleteFalsificationAudit } from '../../abyssal-dual-band-blueprint/src/lib/falsificationEngine';
+} from './abyssal/lib/subseaEkfEngine';
+import { runCompleteFalsificationAudit } from './abyssal/lib/falsificationEngine';
 import {
   VALIDATION_PROFILES,
   ValidationProfileId,
   runHydrostaticValidationSuite,
-} from '../../abyssal-dual-band-blueprint/src/validation/hydrostaticTestFramework';
-import { sha256Hex } from '../../abyssal-dual-band-blueprint/src/lib/sha256';
-import type { BioModeId } from '../../abyssal-dual-band-blueprint/src/lib/physics';
+} from './abyssal/validation/hydrostaticTestFramework';
+import { sha256Hex } from './abyssal/lib/sha256';
+import type { BioModeId } from './abyssal/lib/physics';
 
 export type SubseaDecisionType = 'allow' | 'policy_refusal' | 'execution_error';
 
