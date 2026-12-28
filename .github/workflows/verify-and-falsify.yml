@@ -1,0 +1,63 @@
+name: VEKLOM Verify & Falsify CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-falsify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (supply-chain hardened)
+        run: npm ci --ignore-scripts
+
+      - name: TypeScript strict check
+        run: npx tsc --noEmit
+
+      - name: Firestore security-rules ESLint audit
+        run: npx eslint firestore.rules
+
+      - name: Run full unit & security-rules test suite (129 tests)
+        run: npx tsx --test lib/*.test.ts firestore.rules.test.ts
+
+      - name: Build production bundle + PWA Service Worker
+        run: npm run build
+
+      - name: Live reproducible falsification & Ed25519 receipt verification
+        run: |
+          NODE_ENV=production PORT=4100 npx tsx server.ts > /tmp/veklom-server.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4100/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:4100/landing > /dev/null
+          curl -sf http://127.0.0.1:4100/.well-known/x402 > /dev/null
+          curl -sf http://127.0.0.1:4100/api/mcp/manifest > /dev/null
+          curl -sf -X POST http://127.0.0.1:4100/api/mcp/rpc -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"veklom.session.create","arguments":{"sessionId":"VEKLOM-CI-PROOF-001"}}}' > /dev/null
+          curl -sf -X POST http://127.0.0.1:4100/api/mcp/rpc -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"veklom.session.control","arguments":{"veklom_session_id":"VEKLOM-CI-PROOF-001","paramName":"particleCount","value":260,"expected_version":1}}}' > /dev/null
+          OOB_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:4100/api/mcp/rpc -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"veklom.session.control","arguments":{"veklom_session_id":"VEKLOM-CI-PROOF-001","paramName":"particleCount","value":99999}}}')
+          test "$OOB_STATUS" -eq 403
+          STALE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:4100/api/mcp/rpc -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"veklom.session.control","arguments":{"veklom_session_id":"VEKLOM-CI-PROOF-001","paramName":"particleCount","value":180,"expected_version":1}}}')
+          test "$STALE_STATUS" -eq 409
+          X402_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:4100/api/x402/governed-run -H "Content-Type: application/json" -d '{"code":"function draw(){}"}')
+          test "$X402_STATUS" -eq 402
+          node scripts/verify-receipts.mjs --live http://127.0.0.1:4100/api/unified/sessions/VEKLOM-CI-PROOF-001 --json
