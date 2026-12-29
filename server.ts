@@ -39,6 +39,7 @@ import {
   restoreEpistemicState,
   serializeEpistemicState,
 } from './lib/epistemicMathGate';
+import {evaluateNativeStateGovernanceLoop} from './lib/nativeStateGovernanceLoop';
 import {
   BusinessPlanTierId,
   createStripeCheckoutSession,
@@ -2552,6 +2553,27 @@ async function startServer() {
       mode: 'live-check',
       epistemicDecision: serializeEpistemicState(decision),
     });
+  });
+
+  // --- VEKLOM-NORTH-STAR: 6-Stage Native-State Governance Loop (RCPT-1425..1428) ---
+  app.post('/api/unified/native-state/verify', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const body = req.body || {};
+    const verdict = evaluateNativeStateGovernanceLoop({
+      sessionId: String(body.sessionId || UNIFIED_SESSION_DEFAULT_ID),
+      cartridgeId: typeof body.cartridgeId === 'string' ? body.cartridgeId : undefined,
+      actionName: String(body.actionName || 'unknown'),
+      expectedStateHash: String(body.expectedStateHash || ''),
+      expectedTargetId: String(body.expectedTargetId || ''),
+      expectedEpoch: Number(body.expectedEpoch),
+      highwaterEpoch: body.highwaterEpoch !== undefined ? Number(body.highwaterEpoch) : 0,
+      postStateHash: typeof body.postStateHash === 'string' ? body.postStateHash : undefined,
+      allowWitness: body.allowWitness === true,
+      denyWitness: body.denyWitness === true,
+      estopActive: eStopHalted || body.estopActive === true,
+      observed: body.observed,
+    });
+    res.status(verdict.httpStatus).json(verdict);
   });
 
   // --- VEKLOM Connected Workspaces ("Connected Boxes") & Governance Benchmarks ---
