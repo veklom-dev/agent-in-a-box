@@ -1,0 +1,33 @@
+{
+  "suite": "official miniwob-plusplus (live headless Chromium via Playwright)",
+  "timestamp_utc": "2026-12-29T20:34:00Z",
+  "environment": {
+    "python": "3.12.8",
+    "os": "Windows 11 (AMD64)",
+    "note": "Real DOM-grounded execution reading window.WOB_REWARD_GLOBAL. Zero mocks. Not an official leaderboard PR."
+  },
+  "tasks": [
+    {
+      "task": "click-test-2.html",
+      "goal": "Click button ONE.",
+      "clicked_label": "ONE",
+      "reward": 0.9615,
+      "solved": true,
+      "load_ms": 1284.83,
+      "act_ms": 379.31,
+      "llm_calls": 0,
+      "tokens_used": 0
+    },
+    {
+      "task": "click-button.html",
+      "goal": "Click on the \"Submit\" button.",
+      "clicked_label": "Submit",
+      "reward": 0.9683,
+      "solved": true,
+      "load_ms": 510.33,
+      "act_ms": 320.93,
+      "llm_calls": 0,
+      "tokens_used": 0
+    }
+  ]
+}
