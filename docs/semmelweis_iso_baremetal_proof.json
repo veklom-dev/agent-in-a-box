@@ -1,0 +1,76 @@
+{
+  "schema": "veklom.semmelweis_iso.baremetal.v1",
+  "startedAtUtc": "2026-12-29T19:17:59.762Z",
+  "allPassed": true,
+  "kinetics": {
+    "compositeFamiliarity": 0.825,
+    "retentionFraction": 0.6376,
+    "tailNovelty": 0.78,
+    "optimalTension": true,
+    "leaseMinutes": 120,
+    "discoveryZone": "PEAK_SYNTHESIS",
+    "novelYieldPerHr": 3.05,
+    "driftRiskPct": 12
+  },
+  "iso05": {
+    "iso": "ISO-05",
+    "iterations": 50000,
+    "fixedGridMs": 12.486,
+    "jsonMarshalMs": 120.817,
+    "speedupFactor": 9.68,
+    "checksumMatch": true,
+    "passed": true
+  },
+  "iso06Orthogonal": {
+    "iso": "ISO-06",
+    "trials": 20000,
+    "correlated": false,
+    "stage1SlipRate": 0.08265,
+    "twoStageSlipRate": 0.0061,
+    "theoreticalSquared": 0.0064,
+    "reductionFactor": 13.55,
+    "verdict": "PROOFREAD_SQUARED_PASS",
+    "passed": true
+  },
+  "iso06CorrelatedFalsify": {
+    "iso": "ISO-06",
+    "trials": 20000,
+    "correlated": true,
+    "stage1SlipRate": 0.0817,
+    "twoStageSlipRate": 0.0817,
+    "theoreticalSquared": 0.0064,
+    "reductionFactor": 1,
+    "verdict": "FALSIFIED_CORRELATED_STAGES",
+    "passed": true
+  },
+  "iso07": {
+    "iso": "ISO-07",
+    "steps": 400,
+    "switches": 4,
+    "stigmergyAccuracyPct": 97,
+    "staticMemoryAccuracyPct": 49.75,
+    "retirementFpTriggered": true,
+    "retirementAgeTriggered": true,
+    "passed": true
+  },
+  "iso08": {
+    "iso": "ISO-08",
+    "requests": 1000,
+    "decoupledAvailabilityPct": 90,
+    "decoupledIsolatedFaults": 100,
+    "monolithicAvailabilityPct": 60,
+    "passed": true
+  },
+  "iso09": {
+    "iso": "ISO-09",
+    "nodes": 5,
+    "rounds": 500,
+    "commitmentBytes": 258,
+    "redundantMs": 168.081,
+    "executeOnceMs": 31.298,
+    "speedupFactor": 5.37,
+    "tamperDetected": true,
+    "passed": true
+  },
+  "rfc8785Sha256": "d2eda6f58f1b7d34501bbe5aa4cafa0b2b06138d9298b710c33dffc07f086104"
+}

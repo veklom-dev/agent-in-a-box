@@ -41,6 +41,15 @@ import {
 } from './lib/epistemicMathGate';
 import {evaluateNativeStateGovernanceLoop} from './lib/nativeStateGovernanceLoop';
 import {
+  CENTERPIECE_SCENARIOS,
+  ISO_MATRIX,
+  SEMM_AUDITS,
+  computeRecombinantKinetics,
+  runCenterpieceScenarioDemo,
+  runSemmelweisIsoBareMetalBenchmark,
+} from './lib/semmelweisIsoEngine';
+import {renderIsoCenterpieceHtml} from './lib/isoCenterpiecePage';
+import {
   BusinessPlanTierId,
   createStripeCheckoutSession,
   VEKLOM_BUSINESS_PLAN,
@@ -2574,6 +2583,45 @@ async function startServer() {
       observed: body.observed,
     });
     res.status(verdict.httpStatus).json(verdict);
+  });
+
+  // --- VEKLOM Semmelweis-ISO Centerpiece Landing & Live Bare-Metal Demo ---
+  app.get('/iso-demo', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderIsoCenterpieceHtml());
+  });
+
+  app.get('/api/iso/matrix', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      schema: 'veklom.semmelweis_iso.matrix.v1',
+      semmAudits: SEMM_AUDITS,
+      isoMatrix: ISO_MATRIX,
+      scenarios: CENTERPIECE_SCENARIOS,
+      kineticsDefault: computeRecombinantKinetics({
+        familiarities: [0.92, 0.88, 0.78, 0.72],
+        tailNovelty: 0.78,
+        lambda: 0.18,
+        tYears: 2.5,
+        leaseMinutes: 120,
+      }),
+    });
+  });
+
+  app.post('/api/iso/benchmark', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(runSemmelweisIsoBareMetalBenchmark());
+  });
+
+  app.post('/api/iso/demo/:scenario', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const out = runCenterpieceScenarioDemo(String(req.params.scenario || ''));
+    if (!out) {
+      res.status(400).json({ ok: false, error: 'Unknown centerpiece scenario', allowed: CENTERPIECE_SCENARIOS });
+      return;
+    }
+    res.json(out);
   });
 
   // --- VEKLOM Connected Workspaces ("Connected Boxes") & Governance Benchmarks ---
