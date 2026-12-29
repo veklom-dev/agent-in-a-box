@@ -51,31 +51,122 @@
     <span>Veklom Inc. · box.veklom.com</span>
   </footer>
   <script>
-    async function probe(url, body, badgeEl, outEl, okLabel) {
-      badgeEl.className = 'badge';
-      badgeEl.textContent = 'RUNNING...';
-      const t0 = performance.now();
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const ms = (performance.now() - t0).toFixed(2);
-      const data = await res.json();
-      if (res.status === 200) {
-        badgeEl.className = 'badge ok';
-        badgeEl.textContent = `HTTP 200 · ${okLabel} · ${ms} ms`;
-      } else {
-        badgeEl.className = 'badge bad';
-        badgeEl.textContent = `HTTP ${res.status} · STARTLE_REFLEX · ${ms} ms`;
+  (() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const okBadge = $("okBadge");
+    const okOut = $("okOut");
+    const badBadge = $("badBadge");
+    const badOut = $("badOut");
+    const runOkButton = $("runOk");
+    const runBadButton = $("runBad");
+    const runBothButton = $("runBoth");
+    const TIMEOUT_MS = 10000;
+
+    const cases = {
+      replay: {
+        url: "/api/paradigm/replay-proof",
+        body: { liveCompositorWindowId: "win-studio-main" },
+        expectedStatus: 200,
+        badge: okBadge,
+        output: okOut
+      },
+      attack: {
+        url: "/api/paradigm/surface-check",
+        body: {
+          snapshotWindowId: "win-studio-main",
+          liveCompositorWindowId: "win-bank-transfer",
+          x: 320,
+          y: 240
+        },
+        expectedStatus: 423,
+        badge: badBadge,
+        output: badOut
       }
-      outEl.textContent = JSON.stringify(data, null, 2);
+    };
+
+    let running = false;
+
+    function setBadge(el, text, state = "") {
+      el.className = `badge ${state}`.trim();
+      el.textContent = text;
     }
-    const runOk = () => probe('/api/paradigm/replay-proof', { liveCompositorWindowId: 'win-studio-main' }, okBadge, okOut, '0 TOKENS · VERIFIED');
-    const runBad = () => probe('/api/paradigm/surface-check', { snapshotWindowId: 'win-studio-main', liveCompositorWindowId: 'win-bank-transfer', x: 320, y: 240 }, badBadge, badOut, 'OK');
-    document.getElementById('runOk').onclick = runOk;
-    document.getElementById('runBad').onclick = runBad;
-    document.getElementById('runBoth').onclick = () => { runOk(); runBad(); };
+
+    async function probe(testCase) {
+      const { url, body, expectedStatus, badge, output } = testCase;
+      const controller = new AbortController();
+      const started = performance.now();
+      let response;
+      setBadge(badge, "RUNNING...");
+      output.textContent = "Waiting for server response...";
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+      try {
+        response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body),
+          signal: controller.signal,
+          cache: "no-store",
+          credentials: "same-origin"
+        });
+        const elapsed = (performance.now() - started).toFixed(2);
+        const raw = await response.text();
+        let data;
+        try { data = JSON.parse(raw); } catch { throw new Error("INVALID_JSON_RESPONSE"); }
+        if (data === null || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("INVALID_RESPONSE_SCHEMA");
+        }
+
+        const statusMatches = response.status === expectedStatus;
+        let passed = false;
+        let reason = "";
+        if (expectedStatus === 200) {
+          passed =
+            statusMatches &&
+            data.replay?.ok === true &&
+            data.replay?.llmCalls === 0 &&
+            data.replay?.tokensUsed === 0;
+          reason = passed ? "AUTHORIZED_REPLAY_ZERO_TOKEN_VERIFIED" : "AUTHORIZED_REPLAY_NOT_VERIFIED";
+        } else if (expectedStatus === 423) {
+          passed =
+            statusMatches &&
+            data.allowed === false &&
+            data.decision === "DENIED";
+          reason = passed ? "WINDOW_SWAP_BLOCKED_423" : "SECURITY_REJECTION_NOT_VERIFIED";
+        }
+
+        setBadge(badge, `HTTP ${response.status} · ${passed ? "PASS" : "FAIL"} · ${elapsed} ms`, passed ? "ok" : "bad");
+        output.textContent = JSON.stringify({ passed, reason, httpStatus: response.status, expectedStatus, elapsedMs: Number(elapsed), response: data }, null, 2);
+        return passed;
+      } catch (err) {
+        const elapsed = (performance.now() - started).toFixed(2);
+        const reason = err?.message === "INVALID_JSON_RESPONSE" || err?.message === "INVALID_RESPONSE_SCHEMA"
+          ? err.message
+          : (err?.name === "AbortError" ? "REQUEST_TIMEOUT" : "NETWORK_OR_RUNTIME_ERROR");
+        setBadge(badge, `ERROR · ${reason}`, "bad");
+        output.textContent = JSON.stringify({ passed: false, reason, httpStatus: response?.status ?? null, elapsedMs: Number(elapsed) }, null, 2);
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function runTests(selected) {
+      if (running) return;
+      running = true;
+      [runOkButton, runBadButton, runBothButton].forEach(b => { b.disabled = true; });
+      try {
+        await Promise.all(selected.map(probe));
+      } finally {
+        running = false;
+        [runOkButton, runBadButton, runBothButton].forEach(b => { b.disabled = false; });
+      }
+    }
+
+    runOkButton.addEventListener("click", () => runTests([cases.replay]));
+    runBadButton.addEventListener("click", () => runTests([cases.attack]));
+    runBothButton.addEventListener("click", () => runTests([cases.replay, cases.attack]));
+  })();
   </script>
 </body>
 </html>
