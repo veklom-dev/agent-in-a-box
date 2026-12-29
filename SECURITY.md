@@ -23,3 +23,7 @@ Please report suspected security vulnerabilities privately through GitHub Privat
 1. **Reproducible PoC**: Provide the exact affected version/commit SHA and a minimal offline test case runnable in an isolated container (`--network=none`).
 2. **Code-Inspection Track**: When an offline harness is impractical for a clear security-boundary violation, provide the exact file path, line numbers, and broken invariant.
 3. **CVE Policy**: CVEs are requested solely for verified boundary violations. Non-reproducing high-risk reports are routed to a rate-limited human quarantine digest for steward review.
+
+## Coordinated Private Disclosure Contact
+
+Please report suspected security vulnerabilities privately to **`security@veklom.com`** (or via GitHub Private Vulnerability Reporting when enabled) rather than opening a public issue. Do not include live secrets, private keys, or exploitable payloads in public issues or pull requests.

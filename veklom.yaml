@@ -1,4 +1,4 @@
-﻿# VGS-004 Corporate Repository Manifest (concise form)
+# VGS-004 Corporate Repository Manifest (concise form)
 # Descriptive only â€” grants no execution authority and holds no secrets.
 
 schema:
@@ -90,7 +90,7 @@ security:
 
 licensing:
   license_status: "PENDING_REVIEW"
-  license_identifier: "Apache-2.0"
+  license_identifier: null
   rights_granted_by_manifest: false
 
 legal:

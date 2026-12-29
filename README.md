@@ -34,13 +34,13 @@
 | Development Status | `EXPERIMENTAL` |
 | Verification Status | `IN_PROGRESS` (MATH-03 live HTTP verified; formal Lean 4 pending) |
 | Ownership Status | `PENDING_VERIFICATION` |
-| License | `Apache-2.0` (review pending) |
+| License | See [`LICENSE`](./LICENSE) (All Rights Reserved — Evaluation & Discovery Only; formal review pending) |
 | Maintainer | `veklomdev@gmail.com` |
 | Last Reviewed | `2026-12-28` |
 
 Corporate identity verification:
 - Legal name: **Veklom Inc.**
-- Incorporation number: `CBCA #18464669` (`CRA BN: 731336178 RC0001`, reported)
+- Incorporation number: `CBCA #18464669`
 - Corporate record reference: [Corporations Canada Federal Search](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA)
 - Verification date: `2026-12-28`
 
