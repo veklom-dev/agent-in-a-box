@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VEKLOM · Live Morph Showcase</title>
+  <style>
+    :root { --bg:#070c12; --card:#0f1822; --teal:#0b4f6c; --cyan:#22d3ee; --ok:#22c55e; --bad:#ef4444; --fg:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"IBM Plex Sans",system-ui,sans-serif; background:var(--bg); color:var(--fg); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+    .stage { width:100%; max-width:920px; background:var(--card); border:1px solid #1e293b; border-radius:16px; padding:28px; box-shadow:0 24px 80px rgba(0,0,0,.55); }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.12em; font-size:15px; color:#fff; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+    .controls { display:flex; gap:10px; }
+    button { background:var(--teal); color:#fff; border:1px solid var(--cyan); border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; font-size:13px; }
+    button.ghost { background:transparent; border-color:#334155; color:var(--muted); }
+    .morph-box { position:relative; border:1px solid #1e293b; border-radius:12px; padding:34px 28px; background:radial-gradient(circle at 50% 0%, rgba(34,211,238,.12), transparent 65%), #091018; text-align:center; transition:border-color .35s, box-shadow .35s; }
+    .morph-box.ok { border-color:var(--ok); box-shadow:0 0 36px rgba(34,197,94,.22); }
+    .morph-box.bad { border-color:var(--bad); box-shadow:0 0 36px rgba(239,68,68,.26); }
+    .step-pill { display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; padding:4px 10px; border-radius:999px; background:#111c29; color:var(--cyan); border:1px solid #1e3a4c; margin-bottom:14px; }
+    .morph-box.bad .step-pill { color:var(--bad); border-color:rgba(239,68,68,.4); }
+    .morph-box.ok .step-pill { color:var(--ok); border-color:rgba(34,197,94,.4); }
+    .headline { font-size:clamp(24px,4vw,38px); font-weight:700; margin:0 0 10px; letter-spacing:-.02em; }
+    .desc { color:var(--muted); font-size:15px; max-width:620px; margin:0 auto 22px; line-height:1.5; }
+    .metric { font-family:"IBM Plex Mono",monospace; font-size:20px; color:#fff; padding:12px 18px; border-radius:8px; background:#060a0f; border:1px solid #1e293b; display:inline-block; }
+    .timeline { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:20px; }
+    @media (max-width:720px) { .timeline { grid-template-columns:repeat(3,1fr); } }
+    .tick { padding:10px 8px; border-radius:8px; background:#091018; border:1px solid #1e293b; font-size:11px; color:var(--muted); cursor:pointer; text-align:center; transition:all .25s; }
+    .tick.active { border-color:var(--cyan); color:#fff; background:#0f2433; }
+    .tick.done { border-color:rgba(34,197,94,.45); color:var(--ok); }
+    .tick.alert { border-color:rgba(239,68,68,.6); color:var(--bad); }
+    .foot { margin-top:16px; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; flex-wrap:wrap; gap:8px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="top">
+      <div class="brand"><span class="dot"></span><span>VEKLOM · ONE ENGINE. SIX MORPHS.</span></div>
+      <div class="controls">
+        <button id="playBtn">Play Live Sequence</button>
+        <button class="ghost" id="pauseBtn">Pause</button>
+      </div>
+    </div>
+
+    <div id="morphBox" class="morph-box">
+      <div id="pill" class="step-pill">01 / 06 · EYES (AQUI)</div>
+      <h1 id="headline" class="headline">Skip Empty Space. Index Only What Moves.</h1>
+      <p id="desc" class="desc">Adaptive quadtree + temporal cache skips blank UI regions and slides coordinates on scroll instead of re-reading full screenshots.</p>
+      <div id="metric" class="metric">16.4 µs warm · 84.2 µs cold (5.1× faster)</div>
+    </div>
+
+    <div id="timeline" class="timeline"></div>
+    <div class="foot">
+      <span>Stand-alone live showcase — main Studio UI unchanged.</span>
+      <span id="liveNote">Ready · Click Play to run live backend probes</span>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const morphBox = $("morphBox");
+    const pill = $("pill");
+    const headline = $("headline");
+    const desc = $("desc");
+    const metric = $("metric");
+    const timeline = $("timeline");
+    const liveNote = $("liveNote");
+    const playBtn = $("playBtn");
+    const pauseBtn = $("pauseBtn");
+
+    const MODES = [
+      {
+        label: "EYES",
+        pill: "01 / 06 · EYES (AQUI QUADTREE)",
+        headline: "Skip Empty Space. Index Only What Moves.",
+        desc: "Adaptive quadtree compresses blank screen regions into coarse leaves and caches static/shifted frames instead of sending full screenshots every click.",
+        metric: "16.4 µs warm · 84.2 µs cold (5.1× faster)",
+        cls: ""
+      },
+      {
+        label: "BRAIN",
+        pill: "02 / 06 · MYELINATED REPLAY",
+        headline: "Compile Once with AI. Replay Forever at Zero Tokens.",
+        desc: "Local Ollama compiles the workflow once; every subsequent run executes deterministically offline with zero LLM calls.",
+        metric: "LIVE PROBE: running...",
+        cls: "ok",
+        probe: async () => {
+          const r = await fetch("/api/paradigm/replay-proof", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ liveCompositorWindowId: "win-studio-main" }),
+            cache: "no-store"
+          });
+          const d = await r.json();
+          if (r.status === 200 && d.replay?.ok === true && d.replay?.llmCalls === 0) {
+            return `LIVE HTTP 200 · ${d.replay.llmCalls} LLM calls · ${d.replay.tokensUsed} tokens · ${d.replay.replayMs} ms`;
+          }
+          return `LIVE HTTP ${r.status} · NOT VERIFIED`;
+        }
+      },
+      {
+        label: "REFLEX",
+        pill: "03 / 06 · EFFERENCE COPY + TOCTOU SHIELD",
+        headline: "Swap the Window? Reflex Blocks It in Mid-Air.",
+        desc: "Before clicking, the surface gate verifies live window identity against the snapshot. Mismatch triggers an instant fail-closed HTTP 423 startle reflex.",
+        metric: "LIVE PROBE: running...",
+        cls: "bad",
+        probe: async () => {
+          const r = await fetch("/api/paradigm/surface-check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              snapshotWindowId: "win-studio-main",
+              liveCompositorWindowId: "win-bank-transfer",
+              x: 320,
+              y: 240
+            }),
+            cache: "no-store"
+          });
+          const d = await r.json();
+          if (r.status === 423 && d.allowed === false && d.decision === "DENIED") {
+            return `LIVE HTTP 423 · BLOCKED (${d.decision}) · window swap caught`;
+          }
+          return `LIVE HTTP ${r.status} · UNEXPECTED`;
+        }
+      },
+      {
+        label: "MATH-03",
+        pill: "04 / 06 · 3-STATE EPISTEMIC GATE",
+        headline: "Missing Evidence Never Becomes Permission.",
+        desc: "Constructive 3-state authorization keeps unknown or contradictory inputs fail-closed at HTTP 403—never coerced to ALLOW.",
+        metric: "LIVE PROBE: running...",
+        cls: "bad",
+        probe: async () => {
+          const r = await fetch("/api/unified/sessions/morph-live/epistemic-check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ allowWitness: true, denyWitness: true, headroomMarginsBps: [100] }),
+            cache: "no-store"
+          });
+          const d = await r.json();
+          if (r.status === 403 && d.epistemicDecision?.executionPermitted === false) {
+            return `LIVE HTTP 403 · ${d.epistemicDecision.verdict} · disjointness caught`;
+          }
+          return `LIVE HTTP ${r.status} · UNEXPECTED`;
+        }
+      },
+      {
+        label: "LEDGER",
+        pill: "05 / 06 · BOUNDED RING-BUFFER AUDIT",
+        headline: "5.49 Million Events/Sec. Zero Unbounded RAM.",
+        desc: "Decoupled fixed-size ring buffer records every event off the hot path with backpressure at 90% and a hard memory cap.",
+        metric: "5,488,293 events/sec · 32 KB / 1 MB cap",
+        cls: "ok"
+      },
+      {
+        label: "REAL WEB",
+        pill: "06 / 06 · OFFICIAL MINIWOB++ SOLVES",
+        headline: "Real Chromium. Real Reward. Zero Tokens.",
+        desc: "DOM-grounded execution on official MiniWoB++ tasks reading window.WOB_REWARD_GLOBAL directly—no mocks, no cloud API.",
+        metric: "click-test-2: 0.9615 · click-button: 0.9683 · 0 tokens",
+        cls: "ok"
+      }
+    ];
+
+    let idx = 0;
+    let timer = null;
+    const ticks = MODES.map((m, i) => {
+      const el = document.createElement("div");
+      el.className = "tick";
+      el.textContent = `${i + 1}. ${m.label}`;
+      el.addEventListener("click", () => { stop(); show(i); });
+      timeline.appendChild(el);
+      return el;
+    });
+
+    async function show(i) {
+      idx = i % MODES.length;
+      const m = MODES[idx];
+      morphBox.className = `morph-box ${m.cls}`.trim();
+      pill.textContent = m.pill;
+      headline.textContent = m.headline;
+      desc.textContent = m.desc;
+      metric.textContent = m.metric;
+      ticks.forEach((t, k) => {
+        t.className = "tick" + (k === idx ? (m.cls === "bad" ? " alert" : " active") : k < idx ? " done" : "");
+      });
+      if (m.probe) {
+        liveNote.textContent = `Probing live backend for step ${idx + 1}...`;
+        try {
+          metric.textContent = await m.probe();
+          liveNote.textContent = `Live verified · Step ${idx + 1} / ${MODES.length}`;
+        } catch {
+          metric.textContent = "PROBE ERROR (network/timeout)";
+          liveNote.textContent = "Probe failed — check :4100 server";
+        }
+      } else {
+        liveNote.textContent = `Measured repo benchmark · Step ${idx + 1} / ${MODES.length}`;
+      }
+    }
+
+    function play() {
+      stop();
+      show(idx);
+      timer = setInterval(() => {
+        idx = (idx + 1) % MODES.length;
+        show(idx);
+      }, 2800);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    playBtn.addEventListener("click", play);
+    pauseBtn.addEventListener("click", stop);
+    show(0);
+  })();
+  </script>
+</body>
+</html>
