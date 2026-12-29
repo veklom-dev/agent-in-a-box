@@ -7,6 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {
+  CANONICAL_VEKLOM_TREASURY,
+  resolveCanonicalX402PayTo,
+  USDC_CONTRACTS,
   VEKLOM_BUSINESS_PLAN,
   X402Gateway,
   verifyStripeWebhookSignature,
@@ -82,4 +85,25 @@ test('verifyStripeWebhookSignature validates HMAC-SHA256 signatures and rejects 
 
   const tampered = verifyStripeWebhookSignature(payload + ' ', `t=${ts},v1=${sig}`, secret);
   assert.equal(tampered.valid, false);
+});
+
+test('resolveCanonicalX402PayTo replaces empty and burn addresses with canonical treasury', () => {
+  assert.equal(resolveCanonicalX402PayTo(undefined), CANONICAL_VEKLOM_TREASURY);
+  assert.equal(resolveCanonicalX402PayTo(''), CANONICAL_VEKLOM_TREASURY);
+  assert.equal(
+    resolveCanonicalX402PayTo('0x000000000000000000000000000000000000dEaD'),
+    CANONICAL_VEKLOM_TREASURY,
+  );
+  assert.equal(
+    resolveCanonicalX402PayTo('0x0000000000000000000000000000000000000000'),
+    CANONICAL_VEKLOM_TREASURY,
+  );
+  assert.equal(
+    USDC_CONTRACTS['eip155:84532'],
+    '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+  );
+  assert.equal(
+    USDC_CONTRACTS['eip155:8453'],
+    '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+  );
 });

@@ -1,0 +1,45 @@
+{
+  "x402Version": 2,
+  "scheme": "exact",
+  "defaultNetwork": "eip155:84532",
+  "network": "eip155:84532",
+  "supportedNetworks": ["eip155:84532", "eip155:8453"],
+  "asset": "USDC",
+  "assetAddress": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "usdcContracts": {
+    "eip155:84532": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "eip155:8453": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "payTo": "0x3a74772e925b54F7dAD7FD95c9Ba30825033f970",
+  "payToEns": "veklom.base.eth",
+  "freeAllowancePerMonth": 10000,
+  "attackImmunityUsd": 0,
+  "autoCapMonthlyUsd": 49,
+  "endpoints": [
+    {
+      "resource": "/api/x402/governed-run",
+      "method": "POST",
+      "amountAtomic": "1500",
+      "humanPrice": "0.0015 USDC",
+      "description": "Single governed VEKLOM Glass-Box + Seked + Ed25519 receipt execution (free up to 10,000/mo)"
+    },
+    {
+      "resource": "/api/demo/execute",
+      "method": "POST",
+      "amountAtomic": "1500",
+      "humanPrice": "0.0015 USDC",
+      "description": "Metered VEKLOM product demo execution (Law 25 PII redaction, Attack Immunity $0.00, entropy)"
+    }
+  ],
+  "businessPlanUrl": "/api/commerce/business-plan",
+  "mcpManifestUrl": "/api/mcp/manifest",
+  "publicKeyUrl": "/api/unified/public-key",
+  "contractsBaseSepolia": {
+    "chainId": 84532,
+    "VeklomSafetyRegistry": "0xAe5739b51d325f2df74de88E22099769102e1FbE",
+    "VeklomEthicalSlashingDispatcher": "0x5529DDEb6603EDa7C6e10261Be0dd40C42B6718C",
+    "VeklomAuthorityGate": "0xAbA7BC2d6a2157e64F642BBF4DA6e98e0e0800a6",
+    "OperatorStakingFactory": "0xd7B5F1bEC0D8E1603849fB4F273525b76eA07215",
+    "TriadMerkleAnchor": "0x3B8440107BAD4901a5F23cE4fA8e1D138Fd5B09F"
+  }
+}

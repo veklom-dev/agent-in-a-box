@@ -56,7 +56,12 @@ import {
 import {renderIsoCenterpieceHtml} from './lib/isoCenterpiecePage';
 import {
   BusinessPlanTierId,
+  CANONICAL_VEKLOM_ENS,
+  CANONICAL_VEKLOM_TREASURY,
   createStripeCheckoutSession,
+  resolveCanonicalX402PayTo,
+  SUPPORTED_X402_NETWORKS,
+  USDC_CONTRACTS,
   VEKLOM_BUSINESS_PLAN,
   verifyStripeWebhookSignature,
   X402Gateway,
@@ -449,8 +454,7 @@ async function startServer() {
   const x402Network = (process.env.X402_NETWORK === 'eip155:8453' ? 'eip155:8453' : 'eip155:84532') as
     | 'eip155:8453'
     | 'eip155:84532';
-  const x402PayTo =
-    process.env.X402_PAY_TO_ADDRESS || '0x000000000000000000000000000000000000dEaD';
+  const x402PayTo = resolveCanonicalX402PayTo(process.env.X402_PAY_TO_ADDRESS);
   const stripeEntitlements: Array<{
     eventId: string;
     tier: string;
@@ -2857,10 +2861,16 @@ async function startServer() {
       stripeWebhookConfigured: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
       x402: {
         protocolVersion: 2,
+        defaultNetwork: 'eip155:84532',
         network: x402Network,
+        supportedNetworks: SUPPORTED_X402_NETWORKS,
         asset: 'USDC',
+        assetAddress: USDC_CONTRACTS[x402Network],
+        usdcContracts: USDC_CONTRACTS,
         payTo: x402PayTo,
-        payToConfigured: Boolean(process.env.X402_PAY_TO_ADDRESS),
+        payToEns: CANONICAL_VEKLOM_ENS,
+        canonicalTreasury: CANONICAL_VEKLOM_TREASURY,
+        payToConfigured: true,
         settlementCount: x402Gateway.getSettlements().length,
       },
       entitlementsCount: stripeEntitlements.length,
@@ -2965,9 +2975,14 @@ async function startServer() {
     res.json({
       x402Version: 2,
       scheme: 'exact',
+      defaultNetwork: 'eip155:84532',
       network: x402Network,
+      supportedNetworks: SUPPORTED_X402_NETWORKS,
       asset: 'USDC',
+      assetAddress: USDC_CONTRACTS[x402Network],
+      usdcContracts: USDC_CONTRACTS,
       payTo: x402PayTo,
+      payToEns: CANONICAL_VEKLOM_ENS,
       endpoints: [
         {
           resource: '/api/x402/governed-run',
@@ -2986,6 +3001,7 @@ async function startServer() {
         VeklomEthicalSlashingDispatcher: '0x5529DDEb6603EDa7C6e10261Be0dd40C42B6718C',
         VeklomAuthorityGate: '0xAbA7BC2d6a2157e64F642BBF4DA6e98e0e0800a6',
         OperatorStakingFactory: '0xd7B5F1bEC0D8E1603849fB4F273525b76eA07215',
+        TriadMerkleAnchor: '0x3B8440107BAD4901a5F23cE4fA8e1D138Fd5B09F',
       },
     });
   });
@@ -2995,9 +3011,14 @@ async function startServer() {
     res.json({
       x402Version: 2,
       scheme: 'exact',
+      defaultNetwork: 'eip155:84532',
       network: x402Network,
+      supportedNetworks: SUPPORTED_X402_NETWORKS,
       asset: 'USDC',
+      assetAddress: USDC_CONTRACTS[x402Network],
+      usdcContracts: USDC_CONTRACTS,
       payTo: x402PayTo,
+      payToEns: CANONICAL_VEKLOM_ENS,
       endpoints: [
         {
           resource: '/api/x402/governed-run',

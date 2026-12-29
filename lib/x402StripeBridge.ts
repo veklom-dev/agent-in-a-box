@@ -9,6 +9,31 @@
 import crypto from 'node:crypto';
 import {computeRfc8785Digest} from './governanceGate';
 
+export const CANONICAL_VEKLOM_TREASURY = '0x3a74772e925b54F7dAD7FD95c9Ba30825033f970';
+export const CANONICAL_VEKLOM_ENS = 'veklom.base.eth';
+export const DEFAULT_X402_NETWORK = 'eip155:84532' as const;
+export const SUPPORTED_X402_NETWORKS = ['eip155:84532', 'eip155:8453'] as const;
+export const USDC_CONTRACTS: Record<'eip155:84532' | 'eip155:8453', string> = {
+  'eip155:84532': '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+  'eip155:8453': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+};
+
+const DISALLOWED_PLACEHOLDER_ADDRESSES = new Set([
+  '0x0000000000000000000000000000000000000000',
+  '0x000000000000000000000000000000000000dead',
+]);
+
+export function resolveCanonicalX402PayTo(configured?: string): string {
+  const trimmed = typeof configured === 'string' ? configured.trim() : '';
+  if (!/^0x[0-9a-fA-F]{40}$/.test(trimmed)) {
+    return CANONICAL_VEKLOM_TREASURY;
+  }
+  if (DISALLOWED_PLACEHOLDER_ADDRESSES.has(trimmed.toLowerCase())) {
+    return CANONICAL_VEKLOM_TREASURY;
+  }
+  return trimmed;
+}
+
 export type BusinessPlanTierId =
   | 'creator-free'
   | 'creator-pro'
@@ -99,8 +124,10 @@ export interface X402PaymentRequirements {
   scheme: 'exact';
   network: 'eip155:8453' | 'eip155:84532';
   asset: 'USDC';
+  assetAddress: string;
   maxAmountRequired: string;
   payTo: string;
+  payToEns?: string;
   resource: string;
   description: string;
   nonce: string;
@@ -136,13 +163,18 @@ export class X402Gateway {
     const nonce = crypto.randomBytes(16).toString('hex');
     const expiresAtIso = new Date(Date.now() + (params.ttlSeconds ?? 300) * 1000).toISOString();
     const network = params.network ?? 'eip155:84532';
+    const resolvedPayTo = resolveCanonicalX402PayTo(params.payTo);
     const core = {
       x402Version: 2 as const,
       scheme: 'exact' as const,
       network,
       asset: 'USDC' as const,
+      assetAddress: USDC_CONTRACTS[network],
       maxAmountRequired: params.amountUsdcAtomic,
-      payTo: params.payTo,
+      payTo: resolvedPayTo,
+      ...(resolvedPayTo.toLowerCase() === CANONICAL_VEKLOM_TREASURY.toLowerCase()
+        ? {payToEns: CANONICAL_VEKLOM_ENS}
+        : {}),
       resource: params.resource,
       description: params.description,
       nonce,
