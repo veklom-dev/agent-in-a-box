@@ -1,5 +1,5 @@
-# VGS-004 Corporate Repository Manifest (concise form)
-# Descriptive only — grants no execution authority and holds no secrets.
+﻿# VGS-004 Corporate Repository Manifest (concise form)
+# Descriptive only â€” grants no execution authority and holds no secrets.
 
 schema:
   id: "VGS-004"
@@ -13,7 +13,7 @@ organization:
   brand_name: "VEKLOM"
   jurisdiction: "CA"
   province: "ON"
-  incorporation_number: "18464669"
+  incorporation_number: "1846466-9"
   website: "https://veklom.com"
   government_affiliation: { claimed: false, endorsement_claimed: false }
 

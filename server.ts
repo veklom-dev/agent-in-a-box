@@ -183,7 +183,7 @@ function stripHttpOptions(val: any): any {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 4100);
 
 function getApiKey(): string {
   const key = process.env.GEMINI_API_KEY || process.env.API_KEY;
@@ -2771,7 +2771,7 @@ async function startServer() {
     const seats = Number(req.body?.seats || 1);
     const origin =
       process.env.PUBLIC_APP_URL ||
-      `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+      `${req.protocol}://${req.get('host') || 'localhost:4100'}`;
     const priceEnvMap: Record<string, string | undefined> = {
       'creator-pro': process.env.STRIPE_PRICE_CREATOR_PRO,
       'developer-team': process.env.STRIPE_PRICE_DEVELOPER_TEAM,
