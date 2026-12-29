@@ -39,6 +39,11 @@ import {
   restoreEpistemicState,
   serializeEpistemicState,
 } from './lib/epistemicMathGate';
+import {
+  compileWorkflowOnce,
+  evaluateSurfaceSelectionGate,
+  replayWorkflowZeroInference,
+} from './lib/paradigmProof';
 import {evaluateNativeStateGovernanceLoop} from './lib/nativeStateGovernanceLoop';
 import {
   CENTERPIECE_SCENARIOS,
@@ -2562,6 +2567,32 @@ async function startServer() {
       mode: 'live-check',
       epistemicDecision: serializeEpistemicState(decision),
     });
+  });
+
+  // --- Paradigm Inversion Proof Probes (Zero UI Changes) ---
+  app.post('/api/paradigm/surface-check', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const verdict = evaluateSurfaceSelectionGate({
+      snapshotWindowId: typeof req.body?.snapshotWindowId === 'string' ? req.body.snapshotWindowId : null,
+      liveCompositorWindowId:
+        typeof req.body?.liveCompositorWindowId === 'string'
+          ? req.body.liveCompositorWindowId
+          : null,
+      x: Number(req.body?.x ?? 0),
+      y: Number(req.body?.y ?? 0),
+    });
+    res.status(verdict.httpStatus).json(verdict);
+  });
+
+  app.post('/api/paradigm/replay-proof', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const wf = await compileWorkflowOnce({timeoutMs: 1200});
+    const simulatedLiveWindow =
+      typeof req.body?.liveCompositorWindowId === 'string'
+        ? req.body.liveCompositorWindowId
+        : 'win-studio-main';
+    const replay = replayWorkflowZeroInference(wf, () => simulatedLiveWindow);
+    res.status(replay.ok ? 200 : 423).json({workflow: wf, replay});
   });
 
   // --- VEKLOM-NORTH-STAR: 6-Stage Native-State Governance Loop (RCPT-1425..1428) ---
