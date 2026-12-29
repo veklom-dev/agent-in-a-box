@@ -16,6 +16,8 @@
 
 </div>
 
+> **Engineering Evidence Baseline:** See [`docs/ENGINEERING_EVIDENCE_BASELINE.md`](./docs/ENGINEERING_EVIDENCE_BASELINE.md) for scoped test conditions, `ISO-05..09` bare-metal proof digests, current CI status, and the 6 remaining external validation gates.
+
 ---
 
 ## 01. Corporate & Product Identity

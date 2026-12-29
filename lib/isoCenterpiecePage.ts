@@ -37,12 +37,12 @@ export function renderIsoCenterpieceHtml(): string {
   <header>
     <div>
       <h1 id="title">VEKLOM Agent In A Box — Semmelweis-ISO Live Centerpiece</h1>
-      <div class="sub" id="subtitle">Unfiltered causal engineering across ISO-01..09, SEMM-01..05, and live bare-metal falsification proofs.</div>
+      <div class="sub" id="subtitle">Engineering Evidence Baseline · Local Bare-Metal Verification (VERIFIED_LOCAL — Not External Certification) · ISO-01..09 &amp; SEMM-01..05.</div>
     </div>
     <div class="row">
       <button class="alt" onclick="setLang('en-CA')">en-CA</button>
       <button class="alt" onclick="setLang('fr-CA')">fr-CA</button>
-      <span class="badge verified" id="epistemic">VERIFIED_LOCAL</span>
+      <span class="badge verified" id="epistemic">VERIFIED_LOCAL · BASELINE</span>
     </div>
   </header>
 
@@ -64,12 +64,12 @@ export function renderIsoCenterpieceHtml(): string {
 const I18N = {
   'en-CA': {
     title: 'VEKLOM Agent In A Box — Semmelweis-ISO Live Centerpiece',
-    subtitle: 'Unfiltered causal engineering across ISO-01..09, SEMM-01..05, and live bare-metal falsification proofs.',
+    subtitle: 'Engineering Evidence Baseline · Local Bare-Metal Verification (VERIFIED_LOCAL — Not External Certification) · ISO-01..09 & SEMM-01..05.',
     btnBench: 'Run Live Bare-Metal Benchmark (ISO-05..09)',
   },
   'fr-CA': {
     title: 'VEKLOM Agent In A Box — Vitrine interactive Semmelweis-ISO',
-    subtitle: 'Ingénierie causale ISO-01..09, SEMM-01..05 et preuves de falsification sur matériel nu.',
+    subtitle: 'Base de preuves d’ingénierie · Vérification locale sur matériel nu (VERIFIED_LOCAL — non certifié par un tiers) · ISO-01..09 et SEMM-01..05.',
     btnBench: 'Lancer le banc d’essai sur matériel nu (ISO-05..09)',
   },
 };
