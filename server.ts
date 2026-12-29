@@ -3768,7 +3768,7 @@ async function startServer() {
   }
 
   const sourceMtimesMs: number[] = [];
-  for (const rel of ['index.html', 'index.tsx', 'playground.tsx', 'index.css', 'genaiProxy.ts']) {
+  for (const rel of ['index.html', 'studio.html', 'index.tsx', 'playground.tsx', 'index.css', 'genaiProxy.ts']) {
     try {
       sourceMtimesMs.push(fs.statSync(path.join(__dirname, rel)).mtimeMs);
     } catch {
@@ -3918,6 +3918,14 @@ async function startServer() {
         },
       }),
     );
+    app.get(['/studio', '/studio/'], (_req, res) => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.sendFile(path.join(distPath, 'studio.html'));
+    });
+    app.get(['/landing', '/landing/'], (_req, res) => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.sendFile(path.join(distPath, 'landing.html'));
+    });
     app.get('*all', (req, res) => {
       // Never serve text/html for missing JS/CSS/API assets (prevents MIME-type white screen)
       if (isStaticAssetPath(req.path)) {

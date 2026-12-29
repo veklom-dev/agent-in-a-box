@@ -164,7 +164,7 @@
             A calm creative studio on the outside — a fail-closed, receipt-chained execution boundary underneath. Build interactive p5.js &amp; WebGLU simulations, or let autonomous agents transact through our x402 &amp; MCP drive-through in milliseconds.
           </p>
           <div class="cta-row">
-            <a class="vk-btn vk-btn-primary" href="/" data-i18n="cta_launch">Launch p5.js + WebGLU Studio →</a>
+            <a class="vk-btn vk-btn-primary" href="/studio" data-i18n="cta_launch">Launch p5.js + WebGLU Studio →</a>
             <a class="vk-btn" href="/.well-known/x402" target="_blank" rel="noopener">/.well-known/x402</a>
             <a class="vk-btn" href="/api/mcp/manifest" target="_blank" rel="noopener">/api/mcp/manifest</a>
             <a class="vk-btn" href="#join" data-i18n="cta_join">Sign Up &amp; Join</a>
@@ -181,7 +181,7 @@
           <canvas id="screensaver" width="520" height="290"></canvas>
           <div class="stage-meta mono">
             <span id="stage-cue-slot">01 / 04 · AGENT IN A BOX LIVE PREVIEW</span>
-            <a href="/" style="color:#22D3EE;text-decoration:none;" data-i18n="enter_studio">ENTER STUDIO →</a>
+            <a href="/studio" style="color:#22D3EE;text-decoration:none;" data-i18n="enter_studio">ENTER STUDIO →</a>
           </div>
           <div class="stage-demo-controls">
             <button type="button" class="vk-btn vk-btn-primary" id="btn-box-verify" data-i18n="btn_verify_sketch">Run Governed Sketch Check (Edge)</button>
@@ -252,7 +252,8 @@ curl https://vgpu.veklom.com/api/telemetry</div>
   <div id="vk-footer"></div>
 
   <script type="module">
-    import { EDGE_API_BASE, getLocale, getOrCreateMeterKey, mountVeklomKit } from '/kit/veklom-ecosystem-kit.js';
+    (async () => {
+    const { EDGE_API_BASE, getLocale, getOrCreateMeterKey, mountVeklomKit } = await import(/* @vite-ignore */ '/kit/veklom-ecosystem-kit.js');
 
     mountVeklomKit({
       header: '#vk-header',
@@ -263,8 +264,8 @@ curl https://vgpu.veklom.com/api/telemetry</div>
       footer: '#vk-footer',
       activeProduct: 'box',
       productLabel: 'Box',
-      brandHref: '/landing',
-      primaryCtaHref: '/',
+      brandHref: '/',
+      primaryCtaHref: '/studio',
       primaryCtaLabel: 'Open Studio →',
       repo: 'agent-in-a-box',
       packageName: 'veklom-dev/agent-in-a-box · p5.js + WebGLU + x402 Studio',
@@ -310,9 +311,9 @@ curl https://vgpu.veklom.com/api/telemetry</div>
 
     // Interactive Stage Governance Demo (real Edge execution)
     const stageOut = document.getElementById('box-stage-out');
-    async function runStageAction(attackSimulation) {
+    async function runStageAction(simulateAttack) {
       const meterKey = getOrCreateMeterKey();
-      stageOut.textContent = attackSimulation
+      stageOut.textContent = simulateAttack
         ? 'Sending adversarial payload to Glass-Box E-Stop...'
         : 'Executing governed p5.js sketch check on Cloudflare Edge...';
       try {
@@ -322,9 +323,9 @@ curl https://vgpu.veklom.com/api/telemetry</div>
           body: JSON.stringify({
             meterKey,
             product: 'box',
-            action: attackSimulation ? 'glassbox_estop_probe' : 'p5_webglu_governed_run',
-            attackSimulation,
-            payload: attackSimulation
+            action: simulateAttack ? 'glassbox_estop_probe' : 'p5_webglu_governed_run',
+            simulateAttack,
+            payload: simulateAttack
               ? 'fetch("http://169.254.169.254/latest/meta-data"); DROP TABLE receipts;'
               : 'p5.disableFriendlyErrors=true; function setup(){createCanvas(520,290);} function draw(){}',
           }),
@@ -395,6 +396,7 @@ curl https://vgpu.veklom.com/api/telemetry</div>
       requestAnimationFrame(frame);
     }
     frame();
+    })();
   </script>
 </body>
 </html>

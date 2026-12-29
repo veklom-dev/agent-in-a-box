@@ -10,6 +10,13 @@ import {VitePWA} from 'vite-plugin-pwa';
 export default defineConfig({
   build: {
     target: ['es2019', 'safari15'],
+    rollupOptions: {
+      external: ['/kit/veklom-ecosystem-kit.js'],
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        studio: path.resolve(__dirname, 'studio.html'),
+      },
+    },
   },
   server: {
     port: 3000,
@@ -54,7 +61,8 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/^\/api\//, /^\/assets\//, /\.[a-z0-9]+$/i],
+        navigateFallback: null,
+        navigateFallbackDenylist: [/^\/api\//, /^\/assets\//, /^\/studio/, /^\/landing/, /\.[a-z0-9]+$/i],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [

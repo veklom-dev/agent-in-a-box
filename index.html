@@ -1,341 +1,402 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <title>Agent In A Box — p5 3.0 Studio</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Enterprise p5 3.0 creative compute playground with preset generative art gallery, standalone HTML and PNG export, real backend telemetry, model-agnostic multi-breed routing, and Glass-Box SCITT governance."
-    />
-    <meta property="og:title" content="Agent In A Box — p5 3.0 Studio" />
-    <meta
-      property="og:description"
-      content="Enterprise p5 3.0 creative compute playground with preset generative art gallery, standalone HTML and PNG export, real backend telemetry, model-agnostic multi-breed routing, and Glass-Box SCITT governance."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      />
-    </noscript>
-    <meta name="theme-color" content="#0B1219" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="VEKLOM" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png" />
-    <link rel="icon" type="image/svg+xml" href="/veklom-icon.svg" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        background: #0b1219;
-        color: #f8fafc;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      }
-      #veklomBootShell {
-        min-height: 100vh;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #0b1219;
-        color: #f8fafc;
-        padding: 24px;
-        box-sizing: border-box;
-      }
-      .veklom-boot-card {
-        width: 100%;
-        max-width: 440px;
-        background: #0f1924;
-        border: 1px solid #164e63;
-        border-radius: 10px;
-        padding: 22px 24px;
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
-      }
-      .veklom-boot-brand {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #22d3ee;
-        margin-bottom: 6px;
-      }
-      .veklom-boot-title {
-        font-size: 17px;
-        font-weight: 700;
-        margin: 0 0 8px;
-        color: #ffffff;
-      }
-      .veklom-boot-msg {
-        font-size: 13px;
-        line-height: 1.5;
-        color: #cbd5e1;
-        margin: 0 0 14px;
-      }
-      .veklom-boot-bar {
-        height: 3px;
-        width: 100%;
-        background: #172536;
-        border-radius: 2px;
-        overflow: hidden;
-      }
-      .veklom-boot-bar-fill {
-        height: 100%;
-        width: 42%;
-        background: #22d3ee;
-        animation: veklomSlide 1.2s ease-in-out infinite;
-      }
-      .veklom-boot-actions {
-        display: none;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 14px;
-      }
-      .veklom-boot-btn {
-        background: #0b4f6c;
-        color: #ffffff;
-        border: 1px solid #22d3ee;
-        border-radius: 6px;
-        padding: 8px 14px;
-        font-size: 12.5px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .veklom-boot-btn.secondary {
-        background: transparent;
-        color: #cbd5e1;
-        border-color: #334155;
-      }
-      @keyframes veklomSlide {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(320%); }
-      }
-    </style>
-    <link rel="stylesheet" href="/index.css" />
-  </head>
-  <body>
-    <div id="root">
-      <div id="veklomBootShell" data-testid="veklom-boot-shell" role="status" aria-live="polite">
-        <div class="veklom-boot-card">
-          <div class="veklom-boot-brand">VEKLOM · AGENT IN A BOX</div>
-          <h1 class="veklom-boot-title" id="veklomBootTitle">Initializing Governed Spatial Studio</h1>
-          <p class="veklom-boot-msg" id="veklomBootMsg">
-            Loading deterministic runtime, canvas sandbox, and live modules...
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEKLOM Agent In A Box — Open the Box. Unleash Governed Intelligence.</title>
+  <meta name="description" content="Governed spatial computing studio &amp; machine-to-machine execution boundary. Live p5.js + WebGLU + MCP 2026-07-28 + x402 USDC + Ed25519 receipts." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/kit/veklom-ecosystem-kit.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0B1219;
+      color: #FFFFFF;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .hero {
+      padding: 44px 0 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.08);
+      color: #22D3EE;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.3vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .accent { color: #22D3EE; }
+    .lead {
+      font-size: 16.5px;
+      color: #CBD5E1;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .proof-strip strong { color: #FFFFFF; }
+    .stage-card {
+      background: #0E1721;
+      border: 1px solid #1E3345;
+      border-radius: 10px;
+      padding: 14px;
+      position: relative;
+    }
+    .stage-card canvas {
+      width: 100%;
+      height: 290px;
+      display: block;
+      background: #0B1219;
+      border: 1px solid #0B4F6C;
+      border-radius: 6px;
+      cursor: crosshair;
+    }
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #22D3EE;
+    }
+    .stage-demo-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stage-out {
+      margin-top: 10px;
+      background: #070C11;
+      border: 1px solid #1E3345;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #CBD5E1;
+      max-height: 140px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    section.box-sec { padding: 44px 0; border-top: 1px solid #1E3345; }
+    h2 { font-size: 24px; margin-bottom: 8px; }
+    .sub { color: #94A3B8; margin-bottom: 22px; max-width: 720px; font-size: 14.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 820px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #0E1721;
+      border: 1px solid #1E3345;
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #22D3EE;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #CBD5E1; }
+    .code-box {
+      background: #070C11;
+      border: 1px solid #1E3345;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #E2E8F0;
+      overflow-x: auto;
+      line-height: 1.6;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <div id="vk-header"></div>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div>
+          <div class="badge" data-i18n="badge">LIVE · CANADA EDGE + BASE SEPOLIA 84532 · x402 + MCP 2026-07-28</div>
+          <h1 data-i18n="hero_title">Open the Box.<br/><span class="accent">Unleash Governed Intelligence.</span></h1>
+          <p class="lead" data-i18n="hero_lead">
+            A calm creative studio on the outside — a fail-closed, receipt-chained execution boundary underneath. Build interactive p5.js &amp; WebGLU simulations, or let autonomous agents transact through our x402 &amp; MCP drive-through in milliseconds.
           </p>
-          <div class="veklom-boot-bar" id="veklomBootBar">
-            <div class="veklom-boot-bar-fill"></div>
+          <div class="cta-row">
+            <a class="vk-btn vk-btn-primary" href="/studio" data-i18n="cta_launch">Launch p5.js + WebGLU Studio →</a>
+            <a class="vk-btn" href="/.well-known/x402" target="_blank" rel="noopener">/.well-known/x402</a>
+            <a class="vk-btn" href="/api/mcp/manifest" target="_blank" rel="noopener">/api/mcp/manifest</a>
+            <a class="vk-btn" href="#join" data-i18n="cta_join">Sign Up &amp; Join</a>
           </div>
-          <div class="veklom-boot-actions" id="veklomBootActions">
-            <button type="button" class="veklom-boot-btn" id="veklomRetryBtn">Retry Now</button>
-            <button type="button" class="veklom-boot-btn secondary" id="veklomHardResetBtn">Clear Cache &amp; Reload</button>
+          <div class="proof-strip mono">
+            <span><strong>p5.js + WebGLU</strong> 60 FPS</span>
+            <span><strong>RFC 8785</strong> Digests</span>
+            <span><strong>HTTP 423</strong> E-Stop</span>
+            <span><strong>10,000</strong> Free Actions/mo</span>
           </div>
+        </div>
+
+        <div class="stage-card">
+          <canvas id="screensaver" width="520" height="290"></canvas>
+          <div class="stage-meta mono">
+            <span id="stage-cue-slot">01 / 04 · AGENT IN A BOX LIVE PREVIEW</span>
+            <a href="/studio" style="color:#22D3EE;text-decoration:none;" data-i18n="enter_studio">ENTER STUDIO →</a>
+          </div>
+          <div class="stage-demo-controls">
+            <button type="button" class="vk-btn vk-btn-primary" id="btn-box-verify" data-i18n="btn_verify_sketch">Run Governed Sketch Check (Edge)</button>
+            <button type="button" class="vk-btn vk-btn-danger" id="btn-box-estop" data-i18n="btn_test_estop">Test Glass-Box E-Stop (HTTP 423)</button>
+          </div>
+          <pre id="box-stage-out" class="stage-out">Interactive p5.js + WebGLU wave field active (click canvas to inject pulse). Click above to run a live governed execution receipt via vgpu.veklom.com.</pre>
         </div>
       </div>
     </div>
 
-    <script>
-      (function () {
-        var BOOT_TIMEOUT_MS = 12000;
-        var MAX_AUTO_RETRIES = 1;
-        var WINDOW_MS = 60000;
-        window.__VEKLOM_BOOT_OK__ = false;
+    <div id="vk-telemetry"></div>
 
-        function clearBrowserCachesAndSw() {
-          var jobs = [];
-          try {
-            if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
-              jobs.push(
-                navigator.serviceWorker.getRegistrations().then(function (regs) {
-                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
-                }).catch(function () {})
-              );
-            }
-          } catch (e) {}
-          try {
-            if ('caches' in window && caches.keys) {
-              jobs.push(
-                caches.keys().then(function (keys) {
-                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-                }).catch(function () {})
-              );
-            }
-          } catch (e) {}
-          return Promise.all(jobs);
-        }
+    <div class="container">
+      <section class="box-sec">
+        <h2 data-i18n="m2m_title">Machine-to-Machine Drive-Through (x402 + WebMCP)</h2>
+        <p class="sub" data-i18n="m2m_sub">
+          Autonomous agents don’t need a salesperson or a dashboard login. Discover, pay with USDC on Base (x402 v2), execute through the VEKLOM authority gate, and leave with a tamper-evident RFC 8785 digest receipt.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-kicker" data-i18n="step1_kicker">Step 01 · Discover</div>
+            <h3 data-i18n="step1_h">Zero-Friction Manifests</h3>
+            <p data-i18n="step1_p">Read-only discovery via <code class="mono">/.well-known/x402</code>, <code class="mono">/api/mcp/manifest</code>, and stateless MCP tools.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-i18n="step2_kicker">Step 02 · Pay &amp; Execute</div>
+            <h3 data-i18n="step2_h">HTTP 402 → USDC → Gate</h3>
+            <p data-i18n="step2_p">First 10,000 monthly calls run free; call 10,001 returns a signed <code class="mono">PAYMENT-REQUIRED</code> challenge for Base USDC settlement.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-i18n="step3_kicker">Step 03 · Verify</div>
+            <h3 data-i18n="step3_h">RFC 8785 Receipt Chain</h3>
+            <p data-i18n="step3_p">Every accepted or refused action returns a tamper-evident SHA-256 / RFC 8785 digest verifiable independently.</p>
+          </div>
+        </div>
+        <div class="code-box" style="margin-top:16px;"># 1. Machine discovery (free)
+curl https://box.veklom.com/.well-known/x402
+curl https://box.veklom.com/api/mcp/manifest
 
-        function readRetryState() {
-          try {
-            var raw = window.sessionStorage.getItem('__veklom_boot_retry__');
-            if (raw) {
-              var parsed = JSON.parse(raw);
-              if (parsed && typeof parsed.attempts === 'number' && typeof parsed.lastAttemptMs === 'number') {
-                return parsed;
-              }
-            }
-          } catch (e) {}
-          try {
-            var params = new URLSearchParams(window.location.search);
-            var vb = params.get('_vboot') || '';
-            var parts = vb.split('-');
-            if (parts.length === 2) {
-              return { attempts: Number(parts[0]) || 0, lastAttemptMs: Number(parts[1]) || 0 };
-            }
-          } catch (e) {}
-          return { attempts: 0, lastAttemptMs: 0 };
-        }
+# 2. Request governed execution (or HTTP 402 challenge after 10,000 free calls)
+curl -X POST https://vgpu.veklom.com/api/demo/execute \
+  -H "Content-Type: application/json" \
+  -d '{"meterKey":"vis_agent_demo","product":"box","action":"governed_sketch","payload":"function draw(){}"}'
 
-        function writeRetryState(state) {
-          try {
-            window.sessionStorage.setItem('__veklom_boot_retry__', JSON.stringify(state));
-          } catch (e) {}
-        }
+# 3. Verify Base Sepolia chain & contracts
+curl https://vgpu.veklom.com/api/telemetry</div>
+      </section>
 
-        function reloadWithCacheBust(attempt) {
-          var now = Date.now();
-          writeRetryState({ attempts: attempt, lastAttemptMs: now });
-          clearBrowserCachesAndSw().finally(function () {
-            try {
-              var u = new URL(window.location.href);
-              u.searchParams.set('_vboot', attempt + '-' + now);
-              window.location.replace(u.toString());
-            } catch (e) {
-              window.location.reload();
-            }
-          });
-        }
+      <section class="box-sec">
+        <h2 data-i18n="chain_title">Verified Base Sepolia (chainId 84532) Contracts</h2>
+        <p class="sub" data-i18n="chain_sub">Canonical on-chain spend gates, safety registries, and Merkle anchors powering VEKLOM’s sovereign authority layer.</p>
+        <div class="grid-2 mono" style="font-size:12px;">
+          <div class="card"><div class="card-kicker">VeklomSafetyRegistry</div>0xAe5739b51d325f2df74de88E22099769102e1FbE</div>
+          <div class="card"><div class="card-kicker">VeklomEthicalSlashingDispatcher</div>0x5529DDEb6603EDa7C6e10261Be0dd40C42B6718C</div>
+          <div class="card"><div class="card-kicker">VeklomAuthorityGate</div>0xAbA7BC2d6a2157e64F642BBF4DA6e98e0e0800a6</div>
+          <div class="card"><div class="card-kicker">OperatorStakingFactory</div>0xd7B5F1bEC0D8E1603849fB4F273525b76eA07215</div>
+          <div class="card"><div class="card-kicker">TriadMerkleAnchor</div>0x3B8440107BAD4901a5F23cE4fA8e1D138Fd5B09F</div>
+          <div class="card"><div class="card-kicker">Canonical x402 Treasury (veklom.base.eth)</div>0x3a74772e925b54F7dAD7FD95c9Ba30825033f970</div>
+        </div>
+      </section>
+    </div>
 
-        function showRecoveryUi(reason) {
-          if (window.__VEKLOM_BOOT_OK__) return;
-          var shell = document.getElementById('veklomBootShell');
-          if (!shell) {
-            var root = document.getElementById('root');
-            if (root && !root.querySelector('gdm-playground')) {
-              root.innerHTML =
-                '<div id="veklomBootShell" data-testid="veklom-boot-recovery"><div class="veklom-boot-card">' +
-                '<div class="veklom-boot-brand">VEKLOM · BOOT RECOVERY</div>' +
-                '<h1 class="veklom-boot-title">Workspace Interrupted During Startup</h1>' +
-                '<p class="veklom-boot-msg" id="veklomBootMsg"></p>' +
-                '<div class="veklom-boot-actions" style="display:flex;">' +
-                '<button type="button" class="veklom-boot-btn" id="veklomRetryBtn">Retry Now</button>' +
-                '<button type="button" class="veklom-boot-btn secondary" id="veklomHardResetBtn">Clear Cache &amp; Reload</button>' +
-                '</div></div></div>';
-            }
-          }
-          var titleEl = document.getElementById('veklomBootTitle');
-          var msgEl = document.getElementById('veklomBootMsg');
-          var barEl = document.getElementById('veklomBootBar');
-          var actionsEl = document.getElementById('veklomBootActions');
-          if (titleEl) titleEl.textContent = 'Workspace Interrupted During Startup';
-          if (msgEl) {
-            msgEl.textContent =
-              'VEKLOM prevented a blank white screen (' +
-              String(reason || 'module load stalled') +
-              '). Wait a few seconds if the preview proxy was rate-limited, then click Retry Now.';
-          }
-          if (barEl) barEl.style.display = 'none';
-          if (actionsEl) actionsEl.style.display = 'flex';
-          var retryBtn = document.getElementById('veklomRetryBtn');
-          var hardBtn = document.getElementById('veklomHardResetBtn');
-          if (retryBtn) {
-            retryBtn.onclick = function () {
-              reloadWithCacheBust(1);
-            };
-          }
-          if (hardBtn) {
-            hardBtn.onclick = function () {
-              writeRetryState({ attempts: 0, lastAttemptMs: 0 });
-              reloadWithCacheBust(1);
-            };
-          }
-        }
+    <div id="vk-downloads"></div>
+    <div id="vk-metering"></div>
+    <div id="vk-monetization"></div>
+  </main>
 
-        var retryScheduled = false;
-        function handleBootFailure(reason) {
-          if (window.__VEKLOM_BOOT_OK__ || retryScheduled) return;
-          var text = String(reason || '');
-          if (/\b429\b|rate\s*exceeded|too\s*many\s*requests/i.test(text)) {
-            showRecoveryUi(text);
-            return;
-          }
-          var now = Date.now();
-          var st = readRetryState();
-          var expired = !st.lastAttemptMs || now - st.lastAttemptMs > WINDOW_MS;
-          var count = expired ? 0 : st.attempts;
-          if (count < MAX_AUTO_RETRIES) {
-            retryScheduled = true;
-            var msgEl = document.getElementById('veklomBootMsg');
-            if (msgEl) {
-              msgEl.textContent = 'Recovering startup stream gently in 2s...';
-            }
-            setTimeout(function () {
-              if (!window.__VEKLOM_BOOT_OK__) {
-                reloadWithCacheBust(count + 1);
-              }
-            }, 2000);
-            return;
-          }
-          showRecoveryUi(reason);
-        }
+  <div id="vk-footer"></div>
 
-        var watchdogTimer = setTimeout(function () {
-          if (!window.__VEKLOM_BOOT_OK__) {
-            handleBootFailure('startup timed out after ' + Math.round(BOOT_TIMEOUT_MS / 1000) + 's');
-          }
-        }, BOOT_TIMEOUT_MS);
+  <script type="module">
+    (async () => {
+    const { EDGE_API_BASE, getLocale, getOrCreateMeterKey, mountVeklomKit } = await import(/* @vite-ignore */ '/kit/veklom-ecosystem-kit.js');
 
-        window.__VEKLOM_BOOT_FAIL__ = handleBootFailure;
-        window.__VEKLOM_SHOW_RECOVERY__ = showRecoveryUi;
-        window.__VEKLOM_MARK_READY__ = function () {
-          window.__VEKLOM_BOOT_OK__ = true;
-          clearTimeout(watchdogTimer);
-          var shell = document.getElementById('veklomBootShell');
-          if (shell && shell.parentNode) {
-            shell.parentNode.removeChild(shell);
-          }
-          writeRetryState({ attempts: 0, lastAttemptMs: 0 });
-          try {
-            var cur = new URL(window.location.href);
-            if (cur.searchParams.has('_vboot')) {
-              cur.searchParams.delete('_vboot');
-              window.history.replaceState({}, '', cur.toString());
-            }
-          } catch (e) {}
-        };
+    mountVeklomKit({
+      header: '#vk-header',
+      telemetry: '#vk-telemetry',
+      downloads: '#vk-downloads',
+      metering: '#vk-metering',
+      monetization: '#vk-monetization',
+      footer: '#vk-footer',
+      activeProduct: 'box',
+      productLabel: 'Box',
+      brandHref: '/',
+      primaryCtaHref: '/studio',
+      primaryCtaLabel: 'Open Studio →',
+      repo: 'agent-in-a-box',
+      packageName: 'veklom-dev/agent-in-a-box · p5.js + WebGLU + x402 Studio',
+      cliCommand: 'git clone https://github.com/veklom-dev/agent-in-a-box.git',
+      quickstartCmd: 'npm install && npm run dev',
+    });
 
-        window.addEventListener('error', function (ev) {
-          if (window.__VEKLOM_BOOT_OK__) return;
-          var msg = (ev && ev.message) || 'runtime script error';
-          handleBootFailure(msg);
+    const FR = {
+      badge: 'EN LIGNE · INFONUAGIQUE EDGE + BASE SEPOLIA 84532 · x402 + MCP 2026-07-28',
+      hero_title: 'Ouvrez la boîte.<br/><span class="accent">Libérez l’intelligence gouvernée.</span>',
+      hero_lead: 'Un studio créatif épuré en surface — une frontière d’exécution verrouillée et chaînée par reçus en dessous. Créez des simulations p5.js et WebGLU ou exécutez des appels machine-à-machine via x402 et MCP.',
+      cta_launch: 'Lancer le studio p5.js + WebGLU →',
+      cta_join: 'S’inscrire et adhérer',
+      enter_studio: 'OUVRIR LE STUDIO →',
+      btn_verify_sketch: 'Vérifier l’esquisse gouvernée (Edge)',
+      btn_test_estop: 'Tester l’arrêt d’urgence (HTTP 423)',
+      m2m_title: 'Service au volant machine-à-machine (x402 + WebMCP)',
+      m2m_sub: 'Les agents autonomes découvrent, paient en USDC sur Base (x402 v2), exécutent sous autorité VEKLOM et repartent avec un reçu RFC 8785 infalsifiable.',
+      step1_kicker: 'Étape 01 · Découvrir',
+      step1_h: 'Manifestes sans friction',
+      step1_p: 'Découverte en lecture seule via <code class="mono">/.well-known/x402</code>, <code class="mono">/api/mcp/manifest</code> et outils MCP sans état.',
+      step2_kicker: 'Étape 02 · Payer et exécuter',
+      step2_h: 'HTTP 402 → USDC → Barrière',
+      step2_p: 'Les 10 000 premiers appels mensuels sont gratuits; le 10 001e retourne un défi signé <code class="mono">PAYMENT-REQUIRED</code> en USDC sur Base.',
+      step3_kicker: 'Étape 03 · Vérifier',
+      step3_h: 'Chaîne de reçus RFC 8785',
+      step3_p: 'Chaque action acceptée ou refusée retourne une empreinte SHA-256 / RFC 8785 vérifiable de façon indépendante.',
+      chain_title: 'Contrats vérifiés sur Base Sepolia (Chaîne 84532)',
+      chain_sub: 'Barrières de dépenses, registres de sécurité et ancres Merkle sur chaîne propulsant l’autorité souveraine VEKLOM.',
+    };
+
+    const EN = {};
+    document.querySelectorAll('[data-i18n]').forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });
+
+    function applyLocale(loc) {
+      const dict = loc === 'fr-CA' ? FR : EN;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+    }
+    applyLocale(getLocale());
+    window.addEventListener('veklom:langchange', (ev) => applyLocale(ev.detail?.locale || getLocale()));
+
+    // Interactive Stage Governance Demo (real Edge execution)
+    const stageOut = document.getElementById('box-stage-out');
+    async function runStageAction(simulateAttack) {
+      const meterKey = getOrCreateMeterKey();
+      stageOut.textContent = simulateAttack
+        ? 'Sending adversarial payload to Glass-Box E-Stop...'
+        : 'Executing governed p5.js sketch check on Cloudflare Edge...';
+      try {
+        const res = await fetch(`${EDGE_API_BASE}/api/demo/execute`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            meterKey,
+            product: 'box',
+            action: simulateAttack ? 'glassbox_estop_probe' : 'p5_webglu_governed_run',
+            simulateAttack,
+            payload: simulateAttack
+              ? 'fetch("http://169.254.169.254/latest/meta-data"); DROP TABLE receipts;'
+              : 'p5.disableFriendlyErrors=true; function setup(){createCanvas(520,290);} function draw(){}',
+          }),
         });
+        const data = await res.json();
+        stageOut.textContent = `HTTP ${res.status} (${data.epistemicState || 'RESPONSE'})\n${JSON.stringify(data, null, 2)}`;
+        window.dispatchEvent(new CustomEvent('veklom:entitlement'));
+      } catch (err) {
+        stageOut.textContent = `Network error: ${err?.message || String(err)}`;
+      }
+    }
 
-        window.addEventListener('unhandledrejection', function (ev) {
-          if (window.__VEKLOM_BOOT_OK__) return;
-          var r = ev && ev.reason;
-          var msg = (r && r.message) || String(r || 'unhandled startup rejection');
-          if (/fetch|import|module|chunk|504|Outdated Optimize Dep|Loading/i.test(msg)) {
-            handleBootFailure(msg);
-          }
-        });
-      })();
-    </script>
-    <script
-      type="module"
-      src="/index.tsx"
-      onerror="window.__VEKLOM_BOOT_FAIL__ && window.__VEKLOM_BOOT_FAIL__('failed to load /index.tsx module')"
-    ></script>
-  </body>
+    document.getElementById('btn-box-verify').addEventListener('click', () => runStageAction(false));
+    document.getElementById('btn-box-estop').addEventListener('click', () => runStageAction(true));
+
+    // Interactive p5.js/WebGLU Wave Field Screensaver (click canvas to inject pulse)
+    const c = document.getElementById('screensaver');
+    const ctx = c.getContext('2d');
+    let t = 0;
+    let pulseAmp = 0;
+    c.addEventListener('click', () => { pulseAmp = 28; });
+
+    function frame() {
+      t += 0.025;
+      pulseAmp *= 0.94;
+      ctx.fillStyle = '#0B1219';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = 'rgba(11, 79, 108, 0.35)';
+      ctx.lineWidth = 1;
+      for (let x = 26; x < c.width; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
+      for (let y = 26; y < c.height; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+
+      for (let r = 0; r < 4; r++) {
+        ctx.beginPath();
+        ctx.strokeStyle = r === 1 ? '#FFFFFF' : (r === 2 ? '#22D3EE' : 'rgba(11,79,108,0.85)');
+        ctx.lineWidth = r === 1 ? 2 : 1.2;
+        for (let i = 0; i <= 80; i++) {
+          const u = i / 80;
+          const x = 24 + u * (c.width - 48);
+          const env = Math.sin(u * Math.PI);
+          const y = c.height / 2 + Math.sin(u * Math.PI * (3 + r * 0.7) + t * (1.2 + r * 0.25) + r) * ((58 + pulseAmp) * env);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      const u = 0.5 + 0.34 * Math.sin(t * 0.75);
+      const ax = 24 + u * (c.width - 48);
+      const ay = c.height / 2 + Math.sin(u * Math.PI * 3.7 + t * 1.45 + 1) * ((58 + pulseAmp) * Math.sin(u * Math.PI));
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + i * (Math.PI / 3);
+        const px = Math.cos(a) * 16, py = Math.sin(a) * 16;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#0B1219';
+      ctx.fillRect(-10, -7, 20, 12);
+      ctx.fillStyle = '#22D3EE';
+      ctx.fillRect(-6, -4, 4, 6);
+      ctx.fillRect(2, -4, 4, 6);
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+    frame();
+    })();
+  </script>
+</body>
 </html>

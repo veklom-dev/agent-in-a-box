@@ -1997,6 +1997,21 @@ export class Playground extends LitElement {
   <script>
     window.__USER_IMAGES__ = ${userImagesJson};
   <\/script>
+  <script>
+    (function() {
+      var blocked = { devicemotion: 1, deviceorientation: 1, deviceorientationabsolute: 1 };
+      var origWinAdd = window.addEventListener.bind(window);
+      window.addEventListener = function(type, fn, opts) {
+        if (blocked[type]) return;
+        return origWinAdd(type, fn, opts);
+      };
+      try {
+        Object.defineProperty(window, 'ondevicemotion', { configurable: true, get: function() { return null; }, set: function() {} });
+        Object.defineProperty(window, 'ondeviceorientation', { configurable: true, get: function() { return null; }, set: function() {} });
+        Object.defineProperty(window, 'ondeviceorientationabsolute', { configurable: true, get: function() { return null; }, set: function() {} });
+      } catch (e) {}
+    })();
+  <\/script>
   <script src="${PINNED_P5_CDN_URL}" crossorigin="anonymous"><\/script>
   <script>
     (function() {

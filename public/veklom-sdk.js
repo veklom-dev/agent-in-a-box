@@ -73,7 +73,7 @@ class VeklomAgentBoxElement extends HTMLElement {
     if (this.getAttribute('grid')) params.set('grid', this.getAttribute('grid'));
     if (this.getAttribute('mode')) params.set('mode', this.getAttribute('mode'));
     if (this.getAttribute('locale')) params.set('locale', this.getAttribute('locale'));
-    return `${origin}/?${params.toString()}`;
+    return `${origin}/studio?${params.toString()}`;
   }
 
   _render() {
