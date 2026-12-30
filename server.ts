@@ -44,6 +44,7 @@ import {
   evaluateSurfaceSelectionGate,
   replayWorkflowZeroInference,
 } from './lib/paradigmProof';
+import {evaluateAndSignSpinalCheck} from './lib/spinalSignedReceipt';
 import {evaluateNativeStateGovernanceLoop} from './lib/nativeStateGovernanceLoop';
 import {
   CENTERPIECE_SCENARIOS,
@@ -2576,7 +2577,9 @@ async function startServer() {
   // --- Paradigm Inversion Proof Probes (Zero UI Changes) ---
   app.post('/api/paradigm/surface-check', (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    const verdict = evaluateSurfaceSelectionGate({
+    // SPINAL-003: Always force 'caller-supplied-test' provenance on HTTP routes
+    // so callers cannot spoof 'trusted-adapter'.
+    const receipt = evaluateAndSignSpinalCheck({
       snapshotWindowId: typeof req.body?.snapshotWindowId === 'string' ? req.body.snapshotWindowId : null,
       liveCompositorWindowId:
         typeof req.body?.liveCompositorWindowId === 'string'
@@ -2584,8 +2587,12 @@ async function startServer() {
           : null,
       x: Number(req.body?.x ?? 0),
       y: Number(req.body?.y ?? 0),
+      targetSource: 'caller-supplied-test',
     });
-    res.status(verdict.httpStatus).json(verdict);
+    res.status(receipt.verdict.httpStatus).json({
+      ...receipt.verdict,
+      receipt,
+    });
   });
 
   app.post('/api/paradigm/replay-proof', async (req, res) => {
